@@ -62,6 +62,22 @@
   </div>
 </section>
 
+<section aria-labelledby="s-tools">
+  <h2 id="s-tools" class="route-title">{{ i18n.t('tools.title') }}</h2>
+  <p class="hint">{{ i18n.t('tools.lead') }}</p>
+  <ul class="cards two tools">
+    @for (tool of tools; track tool.key) {
+      <li>
+        <app-medal [name]="tool.icon" />
+        <h3>
+          <a [routerLink]="tool.link">{{ i18n.t('tools.' + tool.key) }}</a>
+        </h3>
+        <p>{{ i18n.t('tools.' + tool.key + '_text') }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
 @if (others().length) {
   <section aria-labelledby="s-questionnaires">
     <h2 id="s-questionnaires" class="route-title">{{ i18n.t('info.other_questionnaires') }}</h2>

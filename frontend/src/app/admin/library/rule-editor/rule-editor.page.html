@@ -28,6 +28,35 @@
           [value]="d.explanation"
           (valueChange)="patch({ explanation: $event })"
         />
+        <app-localized-field
+          [label]="t('rules.source')"
+          [hint]="t('rules.source_hint')"
+          [value]="d.source"
+          (valueChange)="patch({ source: $event })"
+        />
+        <div class="field">
+          <label for="r-source-url">{{ t('rules.source_url') }}</label>
+          <input
+            id="r-source-url"
+            class="text-input"
+            type="url"
+            inputmode="url"
+            [value]="d.source_url ?? ''"
+            (input)="patch({ source_url: value($event) || null })"
+          />
+        </div>
+        <div class="field">
+          <label for="r-validated">{{ t('rules.validated_on') }}</label>
+          <input
+            id="r-validated"
+            class="text-input"
+            type="date"
+            aria-describedby="r-validated-hint"
+            [value]="d.validated_on ?? ''"
+            (input)="patch({ validated_on: value($event) || null })"
+          />
+          <p id="r-validated-hint" class="hint">{{ t('rules.validated_hint') }}</p>
+        </div>
       </div>
     </section>
 

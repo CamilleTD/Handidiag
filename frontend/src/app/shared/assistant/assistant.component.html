@@ -1,0 +1,71 @@
+@if (open()) {
+  <section class="panel-chat" role="dialog" aria-labelledby="chat-title">
+    <header>
+      <h2 id="chat-title">{{ i18n.t('assistant.title') }}</h2>
+      <button
+        type="button"
+        class="btn btn-quiet btn-small"
+        [attr.aria-label]="i18n.t('assistant.close')"
+        (click)="close()"
+      >
+        <app-icon name="close" />
+      </button>
+    </header>
+    <div class="log" #log>
+      <p class="msg bot">{{ i18n.t('assistant.intro') }}</p>
+      <p class="privacy">{{ i18n.t('assistant.privacy') }}</p>
+      <ol class="messages" aria-live="polite">
+        @for (m of messages(); track $index) {
+          <li class="msg {{ m.from }}">
+            <span class="sr-only">{{ i18n.t('assistant.' + m.from) }} : </span>{{ m.text }}
+            @if (m.links.length) {
+              @if (m.linksTitle) {
+                <span class="links-title">{{ m.linksTitle }}</span>
+              }
+              <span class="links">
+                @for (l of m.links; track $index) {
+                  <a [routerLink]="l.link" [fragment]="l.fragment">{{ l.label }}</a>
+                }
+              </span>
+            }
+          </li>
+        }
+      </ol>
+      @if (!messages().length) {
+        <p class="links-title" id="chat-sugg">{{ i18n.t('assistant.suggestions_label') }}</p>
+        <ul class="chips" aria-labelledby="chat-sugg">
+          @for (s of i18n.list('assistant.suggestions'); track $index) {
+            <li>
+              <button type="button" class="chip" (click)="ask(s)">{{ s }}</button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+    <form (submit)="$event.preventDefault(); ask(draft())">
+      <label class="sr-only" for="chat-input">{{ i18n.t('assistant.label') }}</label>
+      <input
+        #field
+        id="chat-input"
+        type="text"
+        autocomplete="off"
+        [placeholder]="i18n.t('assistant.placeholder')"
+        [value]="draft()"
+        (input)="draft.set($any($event.target).value)"
+      />
+      <button type="submit" class="btn btn-primary btn-small" [disabled]="!draft().trim()">
+        {{ i18n.t('assistant.send') }}
+      </button>
+    </form>
+  </section>
+}
+<button
+  #toggleRef
+  type="button"
+  class="chat-toggle"
+  [attr.aria-expanded]="open()"
+  (click)="toggle()"
+>
+  <app-icon [name]="open() ? 'close' : 'chat'" />
+  <span>{{ i18n.t('assistant.open') }}</span>
+</button>

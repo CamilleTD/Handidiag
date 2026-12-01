@@ -2891,6 +2891,678 @@
      }
     }
    ]
+  },
+  {
+   "key": "p_goal",
+   "kind": "single",
+   "text": {
+    "fr": "Que souhaitez-vous mieux comprendre aujourd'hui ?",
+    "en": "What would you like to understand better today?"
+   },
+   "text_falc": {
+    "fr": "Qu'est-ce qui vous intéresse aujourd'hui ?",
+    "en": "What interests you today?"
+   },
+   "help": {
+    "fr": "Vous pourrez toujours consulter les autres sujets ensuite.",
+    "en": "You can always look at the other topics afterwards."
+   },
+   "options": [
+    {
+     "key": "studies",
+     "exclusive": false,
+     "label": {
+      "fr": "Mes études : le pôle handicap et les aménagements",
+      "en": "My studies: the disability office and accommodations"
+     }
+    },
+    {
+     "key": "work",
+     "exclusive": false,
+     "label": {
+      "fr": "Mon stage, mon alternance ou mon futur emploi : la RQTH",
+      "en": "My internship, work-study or future job: the RQTH"
+     }
+    },
+    {
+     "key": "both",
+     "exclusive": false,
+     "label": {
+      "fr": "Les deux",
+      "en": "Both"
+     }
+    },
+    {
+     "key": "info",
+     "exclusive": false,
+     "label": {
+      "fr": "Je veux simplement m'informer",
+      "en": "I just want to learn more"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_stage",
+   "kind": "single",
+   "text": {
+    "fr": "À quelle étape de votre parcours êtes-vous ?",
+    "en": "Where are you in your journey?"
+   },
+   "text_falc": null,
+   "help": {
+    "fr": "Les informations proposées changent selon l'étape. Vous pouvez revenir à chaque étape de votre scolarité, sans compte ni historique.",
+    "en": "The information shown depends on the stage. You can come back at each stage of your studies, with no account and no history."
+   },
+   "options": [
+    {
+     "key": "first_year",
+     "exclusive": false,
+     "label": {
+      "fr": "J'entre dans l'enseignement supérieur",
+      "en": "I am starting higher education"
+     }
+    },
+    {
+     "key": "studies",
+     "exclusive": false,
+     "label": {
+      "fr": "Je poursuis mes études",
+      "en": "I am continuing my studies"
+     }
+    },
+    {
+     "key": "internship",
+     "exclusive": false,
+     "label": {
+      "fr": "Je prépare ou je fais un stage",
+      "en": "I am preparing or doing an internship"
+     }
+    },
+    {
+     "key": "alternance",
+     "exclusive": false,
+     "label": {
+      "fr": "Je prépare ou je fais une alternance",
+      "en": "I am preparing or doing a work-study programme"
+     }
+    },
+    {
+     "key": "job",
+     "exclusive": false,
+     "label": {
+      "fr": "Je termine mes études ou je cherche mon premier emploi",
+      "en": "I am finishing my studies or looking for my first job"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_difficulty",
+   "kind": "single",
+   "text": {
+    "fr": "Rencontrez-vous des difficultés dans certaines activités de votre quotidien ?",
+    "en": "Do you have difficulties with some everyday activities?"
+   },
+   "text_falc": {
+    "fr": "Certaines choses sont-elles difficiles pour vous au quotidien ?",
+    "en": "Are some things hard for you every day?"
+   },
+   "help": {
+    "fr": "Inutile de préciser une maladie ou un trouble : seules les situations comptent.",
+    "en": "No need to name an illness or condition: only situations matter."
+   },
+   "options": [
+    {
+     "key": "yes",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui",
+      "en": "Yes"
+     }
+    },
+    {
+     "key": "sometimes",
+     "exclusive": false,
+     "label": {
+      "fr": "Parfois",
+      "en": "Sometimes"
+     }
+    },
+    {
+     "key": "no",
+     "exclusive": false,
+     "label": {
+      "fr": "Non",
+      "en": "No"
+     }
+    },
+    {
+     "key": "unsure",
+     "exclusive": false,
+     "label": {
+      "fr": "Je ne sais pas",
+      "en": "I don't know"
+     }
+    },
+    {
+     "key": "prefer_not",
+     "exclusive": false,
+     "label": {
+      "fr": "Je préfère ne pas répondre",
+      "en": "I'd rather not say"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_situations",
+   "kind": "multiple",
+   "text": {
+    "fr": "Dans quelles situations rencontrez-vous ces difficultés ?",
+    "en": "In which situations do you have these difficulties?"
+   },
+   "text_falc": null,
+   "help": {
+    "fr": "Plusieurs choix possibles, sans avoir à expliquer leur origine médicale.",
+    "en": "Several choices possible, without having to explain any medical cause."
+   },
+   "options": [
+    {
+     "key": "courses",
+     "exclusive": false,
+     "label": {
+      "fr": "Suivre les cours",
+      "en": "Following classes"
+     }
+    },
+    {
+     "key": "exams",
+     "exclusive": false,
+     "label": {
+      "fr": "Passer des examens",
+      "en": "Taking exams"
+     }
+    },
+    {
+     "key": "writing",
+     "exclusive": false,
+     "label": {
+      "fr": "Lire, écrire ou prendre des notes",
+      "en": "Reading, writing or taking notes"
+     }
+    },
+    {
+     "key": "focus",
+     "exclusive": false,
+     "label": {
+      "fr": "Se concentrer",
+      "en": "Concentrating"
+     }
+    },
+    {
+     "key": "communicate",
+     "exclusive": false,
+     "label": {
+      "fr": "Communiquer",
+      "en": "Communicating"
+     }
+    },
+    {
+     "key": "attendance",
+     "exclusive": false,
+     "label": {
+      "fr": "Être présent(e) régulièrement",
+      "en": "Attending regularly"
+     }
+    },
+    {
+     "key": "energy",
+     "exclusive": false,
+     "label": {
+      "fr": "Gérer son énergie",
+      "en": "Managing energy"
+     }
+    },
+    {
+     "key": "mobility",
+     "exclusive": false,
+     "label": {
+      "fr": "Se déplacer",
+      "en": "Getting around"
+     }
+    },
+    {
+     "key": "organize",
+     "exclusive": false,
+     "label": {
+      "fr": "Organiser son quotidien",
+      "en": "Organising daily life"
+     }
+    },
+    {
+     "key": "internship",
+     "exclusive": false,
+     "label": {
+      "fr": "Effectuer un stage ou une alternance",
+      "en": "Doing an internship or work-study"
+     }
+    },
+    {
+     "key": "intl",
+     "exclusive": false,
+     "label": {
+      "fr": "Partir en mobilité internationale",
+      "en": "Going on an international exchange"
+     }
+    },
+    {
+     "key": "prefer_not",
+     "exclusive": true,
+     "label": {
+      "fr": "Je préfère ne pas préciser",
+      "en": "I'd rather not say"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_duration",
+   "kind": "single",
+   "text": {
+    "fr": "Ces difficultés sont-elles ponctuelles, récurrentes ou durables ?",
+    "en": "Are these difficulties occasional, recurring or long-lasting?"
+   },
+   "text_falc": null,
+   "help": null,
+   "options": [
+    {
+     "key": "occasional",
+     "exclusive": false,
+     "label": {
+      "fr": "Ponctuelles",
+      "en": "Occasional"
+     }
+    },
+    {
+     "key": "recurring",
+     "exclusive": false,
+     "label": {
+      "fr": "Récurrentes",
+      "en": "Recurring"
+     }
+    },
+    {
+     "key": "lasting",
+     "exclusive": false,
+     "label": {
+      "fr": "Durables (6 mois ou plus)",
+      "en": "Long-lasting (6 months or more)"
+     }
+    },
+    {
+     "key": "unsure",
+     "exclusive": false,
+     "label": {
+      "fr": "Je ne sais pas",
+      "en": "I don't know"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_study_impact",
+   "kind": "single",
+   "text": {
+    "fr": "Ces difficultés ont-elles un impact sur le déroulement de vos études ?",
+    "en": "Do these difficulties affect how your studies go?"
+   },
+   "text_falc": null,
+   "help": null,
+   "options": [
+    {
+     "key": "strong",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui, nettement",
+      "en": "Yes, clearly"
+     }
+    },
+    {
+     "key": "some",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui, parfois",
+      "en": "Yes, sometimes"
+     }
+    },
+    {
+     "key": "no",
+     "exclusive": false,
+     "label": {
+      "fr": "Non",
+      "en": "No"
+     }
+    },
+    {
+     "key": "unsure",
+     "exclusive": false,
+     "label": {
+      "fr": "Je ne sais pas",
+      "en": "I don't know"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_adapt",
+   "kind": "multiple",
+   "text": {
+    "fr": "Certaines adaptations pourraient-elles vous aider dans vos études ?",
+    "en": "Could some adjustments help you in your studies?"
+   },
+   "text_falc": null,
+   "help": {
+    "fr": "Ce sont des exemples d'aménagements mis en place à l'Efrei. Leur mise en place dépend de l'étude de votre situation par le pôle handicap.",
+    "en": "These are examples of accommodations used at Efrei. Whether they apply depends on the disability office's review of your situation."
+   },
+   "options": [
+    {
+     "key": "time",
+     "exclusive": false,
+     "label": {
+      "fr": "Plus de temps aux examens",
+      "en": "More time in exams"
+     }
+    },
+    {
+     "key": "room",
+     "exclusive": false,
+     "label": {
+      "fr": "Une salle au calme ou un placement adapté",
+      "en": "A quiet room or adapted seating"
+     }
+    },
+    {
+     "key": "computer",
+     "exclusive": false,
+     "label": {
+      "fr": "Un ordinateur ou un logiciel adapté",
+      "en": "A computer or adapted software"
+     }
+    },
+    {
+     "key": "breaks",
+     "exclusive": false,
+     "label": {
+      "fr": "Des pauses",
+      "en": "Breaks"
+     }
+    },
+    {
+     "key": "docs",
+     "exclusive": false,
+     "label": {
+      "fr": "Des documents adaptés",
+      "en": "Adapted documents"
+     }
+    },
+    {
+     "key": "absences",
+     "exclusive": false,
+     "label": {
+      "fr": "Une souplesse sur les absences ou retards",
+      "en": "Flexibility on absences or lateness"
+     }
+    },
+    {
+     "key": "unsure",
+     "exclusive": true,
+     "label": {
+      "fr": "Je ne sais pas encore",
+      "en": "I don't know yet"
+     }
+    },
+    {
+     "key": "none",
+     "exclusive": true,
+     "label": {
+      "fr": "Aucune pour l'instant",
+      "en": "None for now"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_support",
+   "kind": "multiple",
+   "text": {
+    "fr": "Bénéficiez-vous déjà d'un accompagnement ?",
+    "en": "Do you already receive any support?"
+   },
+   "text_falc": null,
+   "help": {
+    "fr": "Pour éviter de vous proposer ce que vous avez déjà.",
+    "en": "So we don't suggest what you already have."
+   },
+   "options": [
+    {
+     "key": "pole",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui, par le pôle handicap",
+      "en": "Yes, from the disability office"
+     }
+    },
+    {
+     "key": "rqth",
+     "exclusive": false,
+     "label": {
+      "fr": "J'ai déjà une RQTH",
+      "en": "I already have an RQTH"
+     }
+    },
+    {
+     "key": "other",
+     "exclusive": false,
+     "label": {
+      "fr": "Un autre accompagnement (médical, associatif…)",
+      "en": "Other support (medical, association…)"
+     }
+    },
+    {
+     "key": "none",
+     "exclusive": true,
+     "label": {
+      "fr": "Aucun",
+      "en": "None"
+     }
+    },
+    {
+     "key": "prefer_not",
+     "exclusive": true,
+     "label": {
+      "fr": "Je préfère ne pas répondre",
+      "en": "I'd rather not say"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_work_plan",
+   "kind": "single",
+   "text": {
+    "fr": "Avez-vous un stage, une alternance ou un emploi prévu ou en cours ?",
+    "en": "Do you have an internship, work-study or job planned or ongoing?"
+   },
+   "text_falc": null,
+   "help": null,
+   "options": [
+    {
+     "key": "current",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui, en cours",
+      "en": "Yes, ongoing"
+     }
+    },
+    {
+     "key": "soon",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui, dans les 6 prochains mois",
+      "en": "Yes, within the next 6 months"
+     }
+    },
+    {
+     "key": "later",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui, plus tard",
+      "en": "Yes, later on"
+     }
+    },
+    {
+     "key": "none",
+     "exclusive": false,
+     "label": {
+      "fr": "Pas encore de projet",
+      "en": "No plans yet"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_work_difficulty",
+   "kind": "single",
+   "text": {
+    "fr": "Pensez-vous rencontrer des difficultés dans ce contexte professionnel ?",
+    "en": "Do you expect difficulties in this work setting?"
+   },
+   "text_falc": null,
+   "help": null,
+   "options": [
+    {
+     "key": "yes",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui",
+      "en": "Yes"
+     }
+    },
+    {
+     "key": "maybe",
+     "exclusive": false,
+     "label": {
+      "fr": "Peut-être",
+      "en": "Maybe"
+     }
+    },
+    {
+     "key": "no",
+     "exclusive": false,
+     "label": {
+      "fr": "Non",
+      "en": "No"
+     }
+    },
+    {
+     "key": "unsure",
+     "exclusive": false,
+     "label": {
+      "fr": "Je ne sais pas",
+      "en": "I don't know"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_rqth_know",
+   "kind": "single",
+   "text": {
+    "fr": "Connaissez-vous les démarches et dispositifs liés à la RQTH ?",
+    "en": "Do you know the procedures and schemes linked to the RQTH?"
+   },
+   "text_falc": null,
+   "help": null,
+   "options": [
+    {
+     "key": "well",
+     "exclusive": false,
+     "label": {
+      "fr": "Oui, plutôt bien",
+      "en": "Yes, fairly well"
+     }
+    },
+    {
+     "key": "partly",
+     "exclusive": false,
+     "label": {
+      "fr": "Un peu",
+      "en": "A little"
+     }
+    },
+    {
+     "key": "not_at_all",
+     "exclusive": false,
+     "label": {
+      "fr": "Pas du tout",
+      "en": "Not at all"
+     }
+    }
+   ]
+  },
+  {
+   "key": "p_next",
+   "kind": "single",
+   "text": {
+    "fr": "Quelle serait votre prochaine étape idéale ?",
+    "en": "What would your ideal next step be?"
+   },
+   "text_falc": null,
+   "help": null,
+   "options": [
+    {
+     "key": "talk_pole",
+     "exclusive": false,
+     "label": {
+      "fr": "Échanger avec le pôle handicap",
+      "en": "Talk to the disability office"
+     }
+    },
+    {
+     "key": "talk_career",
+     "exclusive": false,
+     "label": {
+      "fr": "Échanger avec le Career Center",
+      "en": "Talk to the Career Center"
+     }
+    },
+    {
+     "key": "prepare",
+     "exclusive": false,
+     "label": {
+      "fr": "Préparer un rendez-vous avec une fiche",
+      "en": "Prepare a meeting with a checklist"
+     }
+    },
+    {
+     "key": "read",
+     "exclusive": false,
+     "label": {
+      "fr": "Lire des informations à mon rythme",
+      "en": "Read information at my own pace"
+     }
+    },
+    {
+     "key": "unsure",
+     "exclusive": false,
+     "label": {
+      "fr": "Je ne sais pas",
+      "en": "I don't know"
+     }
+    }
+   ]
   }
  ],
  "flags": [
@@ -3083,6 +3755,14 @@
    "text": {
     "fr": "Le manque de temps est un frein courant. Un premier échange peut se faire en un seul rendez-vous ou appel.",
     "en": "Lack of time is a common obstacle. A first conversation can happen in a single appointment or call."
+   },
+   "highlight_confidential": false
+  },
+  {
+   "key": "p_rqth_learn",
+   "text": {
+    "fr": "La RQTH est mal connue : c'est une décision administrative de la MDPH, demandée par vous seul(e). Vous n'êtes jamais obligé(e) d'en informer votre employeur.",
+    "en": "The RQTH is little known: it is an administrative decision by the MDPH, requested only by you. You never have to tell your employer."
    },
    "highlight_confidential": false
   }
@@ -3569,6 +4249,104 @@
    "text": {
     "fr": "Pour vos stages, votre alternance ou votre recherche d'emploi, Jordan SACCASYN, référent handicap au Career Center, peut vous aider sur les aménagements dans le monde du travail.",
     "en": "For internships, work-study or your job search, Jordan SACCASYN, disability contact at the Career Center, can help with accommodations in the working world."
+   }
+  },
+  {
+   "key": "p_exam_adapt",
+   "text": {
+    "fr": "Examens : le pôle handicap peut étudier avec vous des conditions d'évaluation adaptées (temps majoré, temps de pause, salle particulière, adaptation des modalités).",
+    "en": "Exams: the disability office can review adapted assessment conditions with you (extra time, breaks, separate room, adapted formats)."
+   }
+  },
+  {
+   "key": "p_contact_pole",
+   "text": {
+    "fr": "Prendre contact avec le pôle handicap pour un premier entretien confidentiel, en présentiel ou en visio. Vous n'avez pas besoin de RQTH ni de savoir de quelle aide vous avez besoin.",
+    "en": "Contact the disability office for a first confidential meeting, in person or by video. You don't need an RQTH or to know which help you need."
+   }
+  },
+  {
+   "key": "p_review_needs",
+   "text": {
+    "fr": "Vous êtes déjà accompagné(e) : vos besoins peuvent évoluer. Vous pouvez demander au référent de réévaluer vos aménagements, par exemple avant un stage ou une mobilité.",
+    "en": "You already have support: your needs may change. You can ask your contact to review your accommodations, for example before an internship or an exchange."
+   }
+  },
+  {
+   "key": "p_rqth_info",
+   "text": {
+    "fr": "Stage ou alternance : renseignez-vous sur la RQTH et parlez-en au pôle handicap et au Career Center. La démarche peut prendre plusieurs mois : mieux vaut l'anticiper.",
+    "en": "Internship or work-study: find out about the RQTH and talk to the disability office and the Career Center. It can take several months, so plan ahead."
+   }
+  },
+  {
+   "key": "p_anticipate",
+   "text": {
+    "fr": "Pas de projet professionnel immédiat : vous pouvez déjà découvrir les ressources pour anticiper votre insertion (kit documentaire, page Ressources, Career Center).",
+    "en": "No immediate work plans: you can already explore resources to prepare for later (document kit, Resources page, Career Center)."
+   }
+  },
+  {
+   "key": "p_alternance_contacts",
+   "text": {
+    "fr": "Alternance en cours : dans l'entreprise, le référent handicap et la médecine du travail peuvent étudier des adaptations. Ce que vous partagez avec eux reste votre choix.",
+    "en": "Ongoing work-study: in the company, the disability contact and the occupational health service can look at adjustments. What you share with them is your choice."
+   }
+  },
+  {
+   "key": "p_general_info",
+   "text": {
+    "fr": "Vous n'êtes pas sûr(e) de vos réponses : c'est normal. Un échange avec le pôle handicap permet justement de faire le point, sans engagement.",
+    "en": "You're not sure about your answers: that's normal. A talk with the disability office is exactly the place to take stock, with no commitment."
+   }
+  },
+  {
+   "key": "p_free_resources",
+   "text": {
+    "fr": "Les ressources restent accessibles à tout moment : simulateur d'aménagements, idées reçues, kit documentaire. Vous pouvez revenir quand vous voulez, à chaque étape.",
+    "en": "Resources are always available: accommodation simulator, myths and facts, document kit. You can come back whenever you like, at every stage."
+   }
+  },
+  {
+   "key": "p_stage_first_year",
+   "text": {
+    "fr": "Entrée dans le supérieur : c'est le bon moment pour découvrir le pôle handicap, comprendre vos droits et préparer vos aménagements avant les premiers examens.",
+    "en": "Starting higher education: a good time to discover the disability office, understand your rights and prepare accommodations before your first exams."
+   }
+  },
+  {
+   "key": "p_stage_studies",
+   "text": {
+    "fr": "Poursuite des études : les conditions d'apprentissage et d'évaluation peuvent être adaptées en cours de cursus, même si vous n'avez rien demandé jusqu'ici.",
+    "en": "Continuing your studies: learning and assessment conditions can be adapted during your programme, even if you have never asked before."
+   }
+  },
+  {
+   "key": "p_stage_internship",
+   "text": {
+    "fr": "Premier stage : identifiez vos besoins dans un environnement professionnel (horaires, trajets, poste, outils) et préparez-les avec le pôle handicap.",
+    "en": "First internship: identify your needs in a work setting (hours, commute, workstation, tools) and prepare them with the disability office."
+   }
+  },
+  {
+   "key": "p_stage_alternance",
+   "text": {
+    "fr": "Alternance : repérez les interlocuteurs en entreprise (référent handicap, médecine du travail) et les démarches possibles, dont la RQTH.",
+    "en": "Work-study: identify the contacts in the company (disability contact, occupational health) and the possible procedures, including the RQTH."
+   }
+  },
+  {
+   "key": "p_stage_job",
+   "text": {
+    "fr": "Insertion professionnelle : découvrez la RQTH, les dispositifs d'accompagnement (Agefiph, Cap emploi) et les ressources pour l'emploi avec le Career Center.",
+    "en": "Entering the workforce: learn about the RQTH, support schemes (Agefiph, Cap emploi) and job resources with the Career Center."
+   }
+  },
+  {
+   "key": "p_prepare_passport",
+   "text": {
+    "fr": "Préparez votre rendez-vous avec la fiche personnelle : situations, pistes et questions à poser. Elle est générée dans votre navigateur et n'est jamais envoyée.",
+    "en": "Prepare your meeting with the personal sheet: situations, options and questions to ask. It is created in your browser and never sent."
    }
   }
  ],
@@ -5876,12 +6654,1055 @@
     "fiphfp",
     "mdph"
    ]
+  },
+  {
+   "key": "R_P_BOTH",
+   "condition": {
+    "all": [
+     {
+      "all": [
+       {
+        "q": "p_difficulty",
+        "in": [
+         "yes",
+         "sometimes",
+         "unsure"
+        ]
+       },
+       {
+        "any": [
+         {
+          "q": "p_study_impact",
+          "in": [
+           "strong",
+           "some",
+           "unsure"
+          ]
+         },
+         {
+          "q": "p_adapt",
+          "hasAny": [
+           "time",
+           "room",
+           "computer",
+           "breaks",
+           "docs",
+           "absences"
+          ]
+         },
+         {
+          "q": "p_situations",
+          "hasAny": [
+           "courses",
+           "exams",
+           "writing",
+           "focus",
+           "attendance",
+           "intl",
+           "communicate"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "q": "p_work_plan",
+        "in": [
+         "current",
+         "soon",
+         "later"
+        ]
+       },
+       {
+        "q": "p_work_difficulty",
+        "in": [
+         "yes",
+         "maybe",
+         "unsure"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Vous décrivez à la fois des difficultés dans vos études et des inquiétudes pour votre stage, votre alternance ou votre emploi : les deux axes sont étudiés séparément.",
+    "en": "You describe both difficulties in your studies and concerns about your internship, work-study or job: the two areas are looked at separately."
+   },
+   "source": {
+    "fr": "Fiche d'information du pôle handicap Efrei (missions, justificatifs, aménagements)",
+    "en": "Efrei disability office information sheet (missions, documents, accommodations)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [],
+   "contacts": []
+  },
+  {
+   "key": "R_ACA_01",
+   "condition": {
+    "all": [
+     {
+      "q": "p_difficulty",
+      "in": [
+       "yes",
+       "sometimes",
+       "unsure"
+      ]
+     },
+     {
+      "any": [
+       {
+        "q": "p_situations",
+        "hasAny": [
+         "exams"
+        ]
+       },
+       {
+        "q": "p_adapt",
+        "hasAny": [
+         "time",
+         "room",
+         "breaks"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Vous avez indiqué rencontrer des difficultés pendant les examens. Le pôle handicap peut étudier avec vous les solutions permettant d'adapter vos conditions d'évaluation.",
+    "en": "You said you have difficulties during exams. The disability office can review with you ways to adapt your assessment conditions."
+   },
+   "source": {
+    "fr": "Code de l'éducation, art. D613-26 et suivants ; circulaire du 6 février 2023",
+    "en": "French Education Code, art. D613-26 ff.; circular of 6 February 2023"
+   },
+   "source_url": "https://www.enseignementsup-recherche.gouv.fr/fr/bo/23/Hebdo10/ESRS2234137C.htm",
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_exam_adapt"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_ACA_02",
+   "condition": {
+    "all": [
+     {
+      "all": [
+       {
+        "q": "p_difficulty",
+        "in": [
+         "yes",
+         "sometimes",
+         "unsure"
+        ]
+       },
+       {
+        "any": [
+         {
+          "q": "p_study_impact",
+          "in": [
+           "strong",
+           "some",
+           "unsure"
+          ]
+         },
+         {
+          "q": "p_adapt",
+          "hasAny": [
+           "time",
+           "room",
+           "computer",
+           "breaks",
+           "docs",
+           "absences"
+          ]
+         },
+         {
+          "q": "p_situations",
+          "hasAny": [
+           "courses",
+           "exams",
+           "writing",
+           "focus",
+           "attendance",
+           "intl",
+           "communicate"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "not": {
+       "q": "p_support",
+       "hasAny": [
+        "pole"
+       ]
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Vous décrivez des difficultés dans vos études et n'êtes pas encore suivi(e) par le pôle handicap : un premier échange peut vous aider à y voir clair.",
+    "en": "You describe difficulties in your studies and are not yet followed by the disability office: a first talk can help you see more clearly."
+   },
+   "source": {
+    "fr": "Fiche d'information du pôle handicap Efrei (missions, justificatifs, aménagements)",
+    "en": "Efrei disability office information sheet (missions, documents, accommodations)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_contact_pole"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_ACA_03",
+   "condition": {
+    "q": "p_support",
+    "hasAny": [
+     "pole"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous êtes déjà accompagné(e) par le pôle handicap : il reste votre interlocuteur pour réévaluer vos besoins.",
+    "en": "You are already supported by the disability office: it remains your contact to review your needs."
+   },
+   "source": {
+    "fr": "Fiche d'information du pôle handicap Efrei (missions, justificatifs, aménagements)",
+    "en": "Efrei disability office information sheet (missions, documents, accommodations)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_review_needs"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_PRO_01",
+   "condition": {
+    "all": [
+     {
+      "q": "p_work_plan",
+      "in": [
+       "current",
+       "soon"
+      ]
+     },
+     {
+      "q": "p_work_difficulty",
+      "in": [
+       "yes",
+       "maybe",
+       "unsure"
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Vous avez un stage ou une alternance prévu ou en cours et anticipez des difficultés : une information sur la RQTH et les bons interlocuteurs peut vous être utile.",
+    "en": "You have an internship or work-study planned or ongoing and expect difficulties: information on the RQTH and the right contacts may help."
+   },
+   "source": {
+    "fr": "Code du travail, art. L5213-1 et suivants",
+    "en": "French Labour Code, art. L5213-1 ff."
+   },
+   "source_url": "https://www.service-public.fr/particuliers/vosdroits/R19993",
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_rqth_info"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_PRO_02",
+   "condition": {
+    "q": "p_work_plan",
+    "in": [
+     "none"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous n'avez pas encore de projet professionnel immédiat : des ressources vous permettent d'anticiper sans urgence.",
+    "en": "You have no immediate work plans yet: resources let you plan ahead with no rush."
+   },
+   "source": {
+    "fr": "Fiche d'information du pôle handicap Efrei (missions, justificatifs, aménagements)",
+    "en": "Efrei disability office information sheet (missions, documents, accommodations)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_anticipate"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_PRO_03",
+   "condition": {
+    "all": [
+     {
+      "q": "p_stage",
+      "in": [
+       "alternance"
+      ]
+     },
+     {
+      "q": "p_work_plan",
+      "in": [
+       "current"
+      ]
+     },
+     {
+      "q": "p_work_difficulty",
+      "in": [
+       "yes",
+       "maybe",
+       "unsure"
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Votre alternance est en cours et vous évoquez un besoin d'adaptation : le référent handicap de l'entreprise et la médecine du travail sont les interlocuteurs côté employeur.",
+    "en": "Your work-study is ongoing and you mention a need for adjustment: the company's disability contact and occupational health are the employer-side contacts."
+   },
+   "source": {
+    "fr": "Code du travail, art. L5213-6 (aménagements raisonnables)",
+    "en": "French Labour Code, art. L5213-6 (reasonable accommodation)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_alternance_contacts"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_PRO_04",
+   "condition": {
+    "all": [
+     {
+      "any": [
+       {
+        "q": "p_goal",
+        "in": [
+         "work",
+         "both",
+         "info"
+        ]
+       },
+       {
+        "q": "p_stage",
+        "in": [
+         "internship",
+         "alternance",
+         "job"
+        ]
+       }
+      ]
+     },
+     {
+      "q": "p_rqth_know",
+      "in": [
+       "partly",
+       "not_at_all"
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Vous connaissez peu la RQTH : quelques repères essentiels vous sont rappelés.",
+    "en": "You know little about the RQTH: a few key facts are given."
+   },
+   "source": {
+    "fr": "Code du travail, art. L1132-1 (non-discrimination) et L5213-1",
+    "en": "French Labour Code, art. L1132-1 (non-discrimination) and L5213-1"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [
+    "p_rqth_learn"
+   ],
+   "suggestions": [],
+   "contacts": []
+  },
+  {
+   "key": "R_INFO_01",
+   "condition": {
+    "any": [
+     {
+      "q": "p_difficulty",
+      "in": [
+       "unsure",
+       "prefer_not"
+      ]
+     },
+     {
+      "q": "p_situations",
+      "hasAny": [
+       "prefer_not"
+      ]
+     },
+     {
+      "q": "p_duration",
+      "in": [
+       "unsure"
+      ]
+     },
+     {
+      "q": "p_study_impact",
+      "in": [
+       "unsure"
+      ]
+     },
+     {
+      "q": "p_next",
+      "in": [
+       "unsure"
+      ]
+     },
+     {
+      "q": "p_difficulty",
+      "answered": false
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Certaines réponses sont incertaines ou non renseignées : l'information générale et la possibilité de contact restent proposées.",
+    "en": "Some answers are uncertain or left blank: general information and the option to get in touch are still offered."
+   },
+   "source": {
+    "fr": "Charte HandiDiag : ne jamais conclure négativement, toujours laisser l'accès aux ressources",
+    "en": "HandiDiag charter: never conclude negatively, always keep resources available"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_general_info"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_INFO_02",
+   "condition": {
+    "q": "p_difficulty",
+    "in": [
+     "no"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous n'avez pas déclaré de difficulté : aucune conclusion n'en est tirée, les ressources restent accessibles librement.",
+    "en": "You did not report any difficulty: no conclusion is drawn, resources remain freely available."
+   },
+   "source": {
+    "fr": "Charte HandiDiag : ne jamais conclure négativement, toujours laisser l'accès aux ressources",
+    "en": "HandiDiag charter: never conclude negatively, always keep resources available"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_free_resources"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_NEXT_PREPARE",
+   "condition": {
+    "any": [
+     {
+      "q": "p_next",
+      "in": [
+       "prepare",
+       "talk_pole",
+       "talk_career"
+      ]
+     },
+     {
+      "all": [
+       {
+        "q": "p_difficulty",
+        "in": [
+         "yes",
+         "sometimes",
+         "unsure"
+        ]
+       },
+       {
+        "any": [
+         {
+          "q": "p_study_impact",
+          "in": [
+           "strong",
+           "some",
+           "unsure"
+          ]
+         },
+         {
+          "q": "p_adapt",
+          "hasAny": [
+           "time",
+           "room",
+           "computer",
+           "breaks",
+           "docs",
+           "absences"
+          ]
+         },
+         {
+          "q": "p_situations",
+          "hasAny": [
+           "courses",
+           "exams",
+           "writing",
+           "focus",
+           "attendance",
+           "intl",
+           "communicate"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "fr": "Vous envisagez un échange : la fiche de préparation vous aide à formuler vos besoins.",
+    "en": "You are considering a meeting: the preparation sheet helps you put your needs into words."
+   },
+   "source": {
+    "fr": "Fiche d'information du pôle handicap Efrei (missions, justificatifs, aménagements)",
+    "en": "Efrei disability office information sheet (missions, documents, accommodations)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_prepare_passport"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_STAGE_FIRST_YEAR",
+   "condition": {
+    "q": "p_stage",
+    "in": [
+     "first_year"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous entrez dans l'enseignement supérieur. Les pistes sont adaptées à cette étape.",
+    "en": "You are starting higher education. The options are adapted to this stage."
+   },
+   "source": {
+    "fr": "Fiche d'information du pôle handicap Efrei (missions, justificatifs, aménagements)",
+    "en": "Efrei disability office information sheet (missions, documents, accommodations)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_stage_first_year"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_STAGE_STUDIES",
+   "condition": {
+    "q": "p_stage",
+    "in": [
+     "studies"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous poursuivez vos études. Les pistes sont adaptées à cette étape.",
+    "en": "You are continuing your studies. The options are adapted to this stage."
+   },
+   "source": {
+    "fr": "Code de l'éducation, art. D613-26 et suivants ; circulaire du 6 février 2023",
+    "en": "French Education Code, art. D613-26 ff.; circular of 6 February 2023"
+   },
+   "source_url": "https://www.enseignementsup-recherche.gouv.fr/fr/bo/23/Hebdo10/ESRS2234137C.htm",
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_stage_studies"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_STAGE_INTERNSHIP",
+   "condition": {
+    "q": "p_stage",
+    "in": [
+     "internship"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous préparez ou faites un stage. Les pistes sont adaptées à cette étape.",
+    "en": "You are preparing or doing an internship. The options are adapted to this stage."
+   },
+   "source": {
+    "fr": "Code du travail, art. L5213-6 (aménagements raisonnables)",
+    "en": "French Labour Code, art. L5213-6 (reasonable accommodation)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_stage_internship"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_STAGE_ALTERNANCE",
+   "condition": {
+    "q": "p_stage",
+    "in": [
+     "alternance"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous préparez ou faites une alternance. Les pistes sont adaptées à cette étape.",
+    "en": "You are preparing or doing a work-study programme. The options are adapted to this stage."
+   },
+   "source": {
+    "fr": "Code du travail, art. L5213-6 (aménagements raisonnables)",
+    "en": "French Labour Code, art. L5213-6 (reasonable accommodation)"
+   },
+   "source_url": null,
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_stage_alternance"
+   ],
+   "contacts": []
+  },
+  {
+   "key": "R_STAGE_JOB",
+   "condition": {
+    "q": "p_stage",
+    "in": [
+     "job"
+    ]
+   },
+   "explanation": {
+    "fr": "Vous préparez votre insertion professionnelle. Les pistes sont adaptées à cette étape.",
+    "en": "You are preparing to enter the workforce. The options are adapted to this stage."
+   },
+   "source": {
+    "fr": "Code du travail, art. L5213-1 et suivants",
+    "en": "French Labour Code, art. L5213-1 ff."
+   },
+   "source_url": "https://www.service-public.fr/particuliers/vosdroits/R19993",
+   "validated_on": "2026-12-01",
+   "flags": [],
+   "suggestions": [
+    "p_stage_job"
+   ],
+   "contacts": []
   }
  ],
  "questionnaires": [
   {
-   "key": "pole",
+   "key": "parcours",
    "featured": true,
+   "title": {
+    "fr": "Mon parcours : études et monde du travail",
+    "en": "My journey: studies and work"
+   },
+   "description": {
+    "fr": "12 questions au maximum, souvent 8 ou 9, toutes facultatives. Fondé sur des situations, pas sur des pathologies. Vous découvrez si le pôle handicap peut vous aider et si une RQTH peut avoir du sens pour votre stage, votre alternance ou votre emploi.",
+    "en": "At most 12 questions, often 8 or 9, all optional. Based on situations, not medical conditions. Find out whether the disability office can help and whether an RQTH may make sense for your internship, work-study or job."
+   },
+   "sections": [
+    {
+     "title": {
+      "fr": "Votre situation",
+      "en": "Your situation"
+     },
+     "intro": null,
+     "optional": false,
+     "items": [
+      {
+       "question": "p_goal",
+       "required": false,
+       "show_if": null,
+       "auto_answer": null
+      },
+      {
+       "question": "p_stage",
+       "required": false,
+       "show_if": null,
+       "auto_answer": null
+      },
+      {
+       "question": "p_difficulty",
+       "required": false,
+       "show_if": null,
+       "auto_answer": null
+      },
+      {
+       "question": "p_situations",
+       "required": false,
+       "show_if": {
+        "q": "p_difficulty",
+        "in": [
+         "yes",
+         "sometimes",
+         "unsure"
+        ]
+       },
+       "auto_answer": null
+      },
+      {
+       "question": "p_duration",
+       "required": false,
+       "show_if": {
+        "q": "p_difficulty",
+        "in": [
+         "yes",
+         "sometimes",
+         "unsure"
+        ]
+       },
+       "auto_answer": null
+      },
+      {
+       "question": "p_study_impact",
+       "required": false,
+       "show_if": {
+        "all": [
+         {
+          "q": "p_difficulty",
+          "in": [
+           "yes",
+           "sometimes",
+           "unsure"
+          ]
+         },
+         {
+          "q": "p_goal",
+          "in": [
+           "studies",
+           "both",
+           "info"
+          ]
+         }
+        ]
+       },
+       "auto_answer": null
+      },
+      {
+       "question": "p_adapt",
+       "required": false,
+       "show_if": {
+        "all": [
+         {
+          "q": "p_difficulty",
+          "in": [
+           "yes",
+           "sometimes",
+           "unsure"
+          ]
+         },
+         {
+          "q": "p_goal",
+          "in": [
+           "studies",
+           "both",
+           "info"
+          ]
+         }
+        ]
+       },
+       "auto_answer": null
+      },
+      {
+       "question": "p_support",
+       "required": false,
+       "show_if": null,
+       "auto_answer": null
+      },
+      {
+       "question": "p_work_plan",
+       "required": false,
+       "show_if": {
+        "any": [
+         {
+          "q": "p_goal",
+          "in": [
+           "work",
+           "both",
+           "info"
+          ]
+         },
+         {
+          "q": "p_stage",
+          "in": [
+           "internship",
+           "alternance",
+           "job"
+          ]
+         }
+        ]
+       },
+       "auto_answer": null
+      },
+      {
+       "question": "p_work_difficulty",
+       "required": false,
+       "show_if": {
+        "q": "p_work_plan",
+        "in": [
+         "current",
+         "soon",
+         "later"
+        ]
+       },
+       "auto_answer": null
+      },
+      {
+       "question": "p_rqth_know",
+       "required": false,
+       "show_if": {
+        "any": [
+         {
+          "q": "p_goal",
+          "in": [
+           "work",
+           "both",
+           "info"
+          ]
+         },
+         {
+          "q": "p_stage",
+          "in": [
+           "internship",
+           "alternance",
+           "job"
+          ]
+         }
+        ]
+       },
+       "auto_answer": null
+      },
+      {
+       "question": "p_next",
+       "required": false,
+       "show_if": null,
+       "auto_answer": null
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "key": "both",
+     "min_score": null,
+     "icon": "compass",
+     "title": {
+      "fr": "Deux pistes à explorer : vos études et votre projet professionnel",
+      "en": "Two areas to explore: your studies and your career plans"
+     },
+     "body": {
+      "fr": "Le pôle handicap peut étudier avec vous des aménagements pour vos études, et le Career Center vous aider à préparer votre stage, votre alternance ou votre emploi, y compris l'information sur la RQTH. Les deux démarches sont indépendantes : vous choisissez par laquelle commencer. Ce n'est pas une décision de HandiDiag.",
+      "en": "The disability office can review accommodations for your studies, and the Career Center can help you prepare your internship, work-study or job, including information on the RQTH. The two are independent: you choose where to start. This is not a decision by HandiDiag."
+     },
+     "body_falc": null,
+     "next": null,
+     "contacts": [
+      "pole_social",
+      "pole_career",
+      "pole_rse"
+     ]
+    },
+    {
+     "key": "studies",
+     "min_score": null,
+     "icon": "user",
+     "title": {
+      "fr": "Le pôle handicap peut étudier vos besoins pour vos études",
+      "en": "The disability office can review your needs for your studies"
+     },
+     "body": {
+      "fr": "Vous décrivez des situations pour lesquelles le pôle accompagne des étudiants. Seul le pôle, après un entretien confidentiel, peut dire quels aménagements sont possibles. Un premier échange n'engage à rien et ne nécessite pas de RQTH.",
+      "en": "You describe situations in which the office supports students. Only the office, after a confidential meeting, can say which accommodations are possible. A first talk commits you to nothing and does not require an RQTH."
+     },
+     "body_falc": null,
+     "next": null,
+     "contacts": [
+      "pole_social",
+      "pole_rse",
+      "pole_career"
+     ]
+    },
+    {
+     "key": "followed",
+     "min_score": null,
+     "icon": "shield",
+     "title": {
+      "fr": "Vous êtes déjà accompagné(e) : faites le point quand vous le souhaitez",
+      "en": "You already have support: review it whenever you like"
+     },
+     "body": {
+      "fr": "Le pôle handicap reste votre interlocuteur. Vos besoins peuvent évoluer, par exemple avant un stage, une alternance ou une mobilité : vous pouvez lui demander de les réévaluer.",
+      "en": "The disability office remains your contact. Your needs may change, for example before an internship, work-study or exchange: you can ask it to review them."
+     },
+     "body_falc": null,
+     "next": null,
+     "contacts": [
+      "pole_social",
+      "pole_rse",
+      "pole_career"
+     ]
+    },
+    {
+     "key": "work",
+     "min_score": null,
+     "icon": "badge",
+     "title": {
+      "fr": "Une information sur la RQTH peut être utile pour votre projet professionnel",
+      "en": "Information on the RQTH may be useful for your career plans"
+     },
+     "body": {
+      "fr": "Vous anticipez des difficultés dans un contexte professionnel. La RQTH peut ouvrir, selon les cas, des aménagements et des aides ; c'est une démarche personnelle et confidentielle. Le pôle handicap et le Career Center peuvent vous en parler.",
+      "en": "You expect difficulties in a work setting. The RQTH may, depending on the case, open access to adjustments and support; it is a personal and confidential process. The disability office and the Career Center can tell you more."
+     },
+     "body_falc": null,
+     "next": null,
+     "contacts": [
+      "pole_career",
+      "pole_social",
+      "pole_rse"
+     ]
+    },
+    {
+     "key": "info",
+     "min_score": 0,
+     "icon": "book",
+     "title": {
+      "fr": "Les ressources sont à votre disposition, à votre rythme",
+      "en": "Resources are available to you, at your own pace"
+     },
+     "body": {
+      "fr": "HandiDiag ne tire aucune conclusion de vos réponses. Vous pouvez explorer le simulateur d'aménagements, les idées reçues et le kit documentaire, et contacter le pôle handicap à tout moment, même sans savoir de quelle aide vous avez besoin.",
+      "en": "HandiDiag draws no conclusion from your answers. You can explore the accommodation simulator, myths and facts and the document kit, and contact the disability office at any time, even without knowing what help you need."
+     },
+     "body_falc": null,
+     "next": null,
+     "contacts": [
+      "pole_social",
+      "pole_rse",
+      "pole_career"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "R_P_BOTH",
+     "points": 0,
+     "override": "both"
+    },
+    {
+     "rule": "R_ACA_02",
+     "points": 0,
+     "override": "studies"
+    },
+    {
+     "rule": "R_ACA_03",
+     "points": 0,
+     "override": "followed"
+    },
+    {
+     "rule": "R_PRO_01",
+     "points": 0,
+     "override": "work"
+    },
+    {
+     "rule": "R_PRO_03",
+     "points": 0,
+     "override": "work"
+    },
+    {
+     "rule": "R_ACA_01",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_PRO_02",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_PRO_04",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_INFO_01",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_INFO_02",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_NEXT_PREPARE",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_STAGE_FIRST_YEAR",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_STAGE_STUDIES",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_STAGE_INTERNSHIP",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_STAGE_ALTERNANCE",
+     "points": 0,
+     "override": null
+    },
+    {
+     "rule": "R_STAGE_JOB",
+     "points": 0,
+     "override": null
+    }
+   ]
+  },
+  {
+   "key": "pole",
+   "featured": false,
    "title": {
     "fr": "Le pôle handicap de l'école",
     "en": "The school's disability office"

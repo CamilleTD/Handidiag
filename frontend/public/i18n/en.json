@@ -67,7 +67,8 @@
   "not_found_text": "This page does not exist or has been moved.",
   "footer_disclaimer": "HandiDiag guides and informs: it is neither a diagnosis nor a decision. Only the MDPH can recognise a disability.",
   "nav_info": "Learn more",
-  "view_site": "View the public site"
+  "view_site": "View the public site",
+  "nav_tools": "Tools"
  },
  "pages": {
   "info": "Understanding the RQTH process",
@@ -79,7 +80,11 @@
   "admin": "Admin area",
   "resources": "Resources",
   "not_found": "Page not found",
-  "info_pages": "Learn more"
+  "info_pages": "Learn more",
+  "simulator": "Find support",
+  "passport": "Prepare my meeting",
+  "stages": "By year",
+  "myths": "True or false"
  },
  "info": {
   "title": "Your RQTH orientation, before entering the working world",
@@ -90,13 +95,13 @@
   "does_title": "What HandiDiag does",
   "does": [
    "It explains the process in plain words.",
-   "It first asks whether the school's disability office follows you. If yes, it moves on to the RQTH questions. If not, it offers to see (a few questions) whether the office could be useful, then lets you choose: continue with the RQTH or stop here.",
+   "It asks you at most 12 questions, all optional, about concrete situations (exams, concentration, energy, internship…) and never about an illness. Depending on your answers, it explores two independent areas: your studies with the disability office, and your internship, work-study or job with the RQTH.",
    "It tells you whether it may be useful to talk to someone, and who: the disability office for your studies, the Career Center for the working world.",
    "It gives you a kit to move forward, plus resources at school, nationally and in law."
   ],
   "does_falc": [
    "It explains the process in plain words.",
-   "It first asks whether the disability office follows you. If yes, it asks RQTH questions. If not, it offers to see whether the office can help. Then you choose: continue or stop.",
+   "It asks at most 12 questions. They are about situations, not illnesses. It looks at your studies and your future work.",
    "It says whether it may be useful to talk to someone, and who.",
    "It gives official links, contacts and a to-do list."
   ],
@@ -128,7 +133,7 @@
   ],
   "stats_label": "I agree to contribute to anonymous statistics (aggregated counters, not linked to my detailed answers).",
   "start": "Start the questionnaire",
-  "start_hint": "Between 8 and 13 questions, about 6 minutes. Any question can be skipped with « I prefer not to answer ».",
+  "start_hint": "At most 12 questions, often 8 or 9, about 5 minutes. Every question can be skipped.",
   "kit_link": "Go straight to the resource kit",
   "path_title": "Your path in 4 steps",
   "path": [
@@ -369,5 +374,788 @@
   "menu": "Topics",
   "open_link": "Open the resource",
   "open_pdf": "Open the PDF document"
+ },
+ "tools": {
+  "title": "Tools to move from doubt to action",
+  "lead": "Available without the questionnaire or an account. Nothing is sent or kept.",
+  "menu_label": "Tools",
+  "simulator": "What help is there for my difficulties?",
+  "simulator_nav": "Find support",
+  "simulator_text": "Tick what is hard for you (exams, concentration, fatigue…) and see the accommodations available at Efrei.",
+  "passport": "Prepare my meeting with the disability office",
+  "passport_nav": "Prepare my meeting",
+  "passport_text": "A sheet to fill in so you know what to say and what to ask at the first meeting.",
+  "stages": "What to do in my year?",
+  "stages_nav": "By year",
+  "stages_text": "First year, internship, work-study, first job: the useful steps at each stage.",
+  "myths": "True or false: common misconceptions",
+  "myths_nav": "True or false",
+  "myths_text": "RQTH, disability office, employer: sort fact from fiction in one click.",
+  "open": "Open"
+ },
+ "sim": {
+  "title": "Which solutions could I explore?",
+  "lead": "Tick the situations in which you have difficulties. No need to explain any medical cause: only situations matter.",
+  "legend": "I have difficulties…",
+  "group_academic": "Academic situations",
+  "group_daily": "Everyday and work situations",
+  "prefilled": "The situations ticked in the questionnaire have been carried over. You can change them.",
+  "results_title": "Options to discuss with the disability office",
+  "results_empty": "Tick at least one situation to see the matching options.",
+  "results_count": "{n} situation(s) selected",
+  "col_situation": "Situation",
+  "col_options": "Options to discuss",
+  "col_who": "With whom",
+  "who_pole": "Disability office",
+  "who_both": "Disability office and Career Center",
+  "disclaimer": "These options are for information only. Whether they apply depends on how the relevant contacts assess your situation.",
+  "source": "Source: Efrei disability office information sheet (accommodations, p. 4) and the office's 2025 report.",
+  "to_passport": "Prepare my meeting with these options",
+  "clear": "Untick all",
+  "situations": [
+   {
+    "key": "exams",
+    "group": "academic",
+    "label": "Taking exams",
+    "difficulty": "Finishing my exams in the time allowed",
+    "options": [
+     "Extra time",
+     "Breaks",
+     "Adapted assessment formats, including in English (LV1)"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "writing",
+    "group": "academic",
+    "label": "Reading, writing or taking notes",
+    "difficulty": "Writing or taking notes",
+    "options": [
+     "A computer for written exams",
+     "Specific software",
+     "An exam assistant",
+     "No penalty for spelling and grammar"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "courses",
+    "group": "academic",
+    "label": "Following classes",
+    "difficulty": "Following classes in good conditions",
+    "options": [
+     "Adapted documents",
+     "Specific seating in the room",
+     "Adapted software",
+     "Guidance shared with teaching staff if needed"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "focus",
+    "group": "academic",
+    "label": "Concentrating",
+    "difficulty": "Staying focused, especially during exams",
+    "options": [
+     "A separate, quiet room",
+     "Breaks",
+     "Extra time"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "communicate",
+    "group": "academic",
+    "label": "Communicating",
+    "difficulty": "Speaking up or communicating",
+    "options": [
+     "Adapted preparation and delivery of oral exams",
+     "Communication support",
+     "Human help to rephrase instructions"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "attendance",
+    "group": "academic",
+    "label": "Attending regularly",
+    "difficulty": "Attending classes regularly",
+    "options": [
+     "Specific handling of absences or lateness",
+     "Adapted organisation"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "intl",
+    "group": "academic",
+    "label": "Going on an international exchange",
+    "difficulty": "Doing an international exchange",
+    "options": [
+     "Review of the difficulties with the office",
+     "Exemption with compensatory work, if granted"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "energy",
+    "group": "daily",
+    "label": "Managing energy",
+    "difficulty": "Managing fatigue or pain",
+    "options": [
+     "Breaks",
+     "Specific handling of absences or lateness",
+     "Adapted exam scheduling"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "mobility",
+    "group": "daily",
+    "label": "Getting around",
+    "difficulty": "Getting around or reaching rooms",
+    "options": [
+     "Specific seating",
+     "Adapted technical equipment",
+     "Easier access to exam rooms"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "organize",
+    "group": "daily",
+    "label": "Organising daily life",
+    "difficulty": "Organising my work and timetable",
+    "options": [
+     "Adapted organisation",
+     "Adapted software (planning, text-to-speech)",
+     "Discussion with teaching staff if needed"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "internship",
+    "group": "daily",
+    "label": "Doing an internship or work-study",
+    "difficulty": "Preparing my internship or work-study",
+    "options": [
+     "Disability office: link with the internship or work-study host",
+     "Career Center: prepare your search and interviews",
+     "Information on the RQTH"
+    ],
+    "who": "both"
+   }
+  ]
+ },
+ "passport": {
+  "title": "My next meeting",
+  "subtitle": "Personal preparation sheet",
+  "lead": "Write down what you'd like to talk about. This sheet helps you put your needs into words and makes the first meeting less daunting.",
+  "not_official": "This sheet is not a certificate, an official document or a file sent to the disability office. It is created in your browser and disappears when you close the tab, unless you choose to export it.",
+  "situations": "Situations I'd like to talk about",
+  "situations_hint": "Example: managing time during exams, fatigue during class days.",
+  "solutions": "Solutions I'd like to explore",
+  "solutions_hint": "Example: extra time, breaks, adapted organisation.",
+  "questions": "Questions I'd like to ask",
+  "questions_hint": "Add your own questions, one per line.",
+  "default_questions": [
+   "Which documents should I prepare?",
+   "How long does it take to set up an accommodation?"
+  ],
+  "stage_questions": {
+   "first_year": "How does first year work with accommodations?",
+   "studies": "Can my accommodations change during my programme?",
+   "internship": "How can I prepare for my next internship?",
+   "alternance": "Who should I contact in the company during my work-study?",
+   "job": "Could an RQTH help me with my first job?"
+  },
+  "contact": "My contact",
+  "contact_other": "Other (specify in the questions)",
+  "write": "Write to {name}",
+  "mail_subject": "Meeting request with the disability office",
+  "docs_title": "Good to know about supporting documents",
+  "docs_intro": "You don't need to prepare anything for a first talk. To set up an accommodation, the office relies on one of these documents:",
+  "docs": [
+   "Official record of exam accommodations already granted (baccalauréat, BTS…): valid for 2 years.",
+   "Recommendations from a CDAPH-approved doctor, a specialist, or occupational health if you are on a work-study programme.",
+   "A GP's certificate, temporarily, while waiting for an appointment with one of the doctors above.",
+   "Official disability recognition (RQTH) together with accommodation recommendations."
+  ],
+  "docs_source": "Source: Efrei disability office information sheet, p. 3.",
+  "shared_warning": "Warning: if you download this sheet on a shared computer, the file may remain accessible on that device.",
+  "pdf": "Download the sheet (PDF)",
+  "print": "Print",
+  "clear": "Clear the sheet",
+  "from_sim": "Complete with the simulator",
+  "pdf_note": "Personal, unofficial sheet. Created on your device by HandiDiag."
+ },
+ "stages": {
+  "title": "HandiDiag throughout your studies",
+  "lead": "The value of a procedure is not the same in first year as a few months before graduating. Come back at each stage: no account, no history.",
+  "current": "Your stage (from the questionnaire)",
+  "actions": "What you can do",
+  "link_simulator": "Find support",
+  "link_passport": "Prepare my meeting",
+  "link_myths": "True or false",
+  "link_questionnaire": "Questionnaire",
+  "link_kit": "Document kit",
+  "link_resources": "Resources",
+  "items": [
+   {
+    "key": "first_year",
+    "title": "Starting higher education",
+    "focus": "Discover the disability office, understand your rights and prepare accommodations.",
+    "actions": [
+     "Contact the office before your first exams",
+     "Gather documents you already have (e.g. baccalauréat accommodations)",
+     "Read the myths and facts to clear up doubts"
+    ],
+    "links": [
+     "myths",
+     "simulator"
+    ]
+   },
+   {
+    "key": "studies",
+    "title": "Continuing your studies",
+    "focus": "Adapt learning and assessment conditions.",
+    "actions": [
+     "Explore possible accommodations with the simulator",
+     "Ask for a review if your needs change",
+     "Prepare your meeting with the sheet"
+    ],
+    "links": [
+     "simulator",
+     "passport"
+    ]
+   },
+   {
+    "key": "internship",
+    "title": "First internship",
+    "focus": "Identify your needs in a work setting.",
+    "actions": [
+     "Spot what might be an issue: hours, commute, workstation, tools",
+     "Talk to the disability office, which can liaise with the host",
+     "Whether to tell the company remains your choice"
+    ],
+    "links": [
+     "questionnaire",
+     "passport"
+    ]
+   },
+   {
+    "key": "alternance",
+    "title": "Work-study",
+    "focus": "Understand the contacts in the company and the possible procedures.",
+    "actions": [
+     "Company side: disability contact and occupational health",
+     "School side: disability office and Career Center",
+     "Learn about the RQTH, which may open support depending on the case"
+    ],
+    "links": [
+     "questionnaire",
+     "kit"
+    ]
+   },
+   {
+    "key": "job",
+    "title": "Entering the workforce",
+    "focus": "Learn about the RQTH, support schemes and job resources.",
+    "actions": [
+     "Plan ahead: an RQTH application can take several months",
+     "The Career Center supports your job search",
+     "Agefiph and Cap emploi offer support and guidance"
+    ],
+    "links": [
+     "kit",
+     "resources"
+    ]
+   }
+  ]
+ },
+ "myths": {
+  "title": "True or false?",
+  "lead": "Fear of judgement often stops people from taking the step. Select a statement to reveal the answer.",
+  "true": "True.",
+  "false": "False.",
+  "show_all": "Show all answers",
+  "hide_all": "Hide answers",
+  "source": "Source: Efrei disability office information sheet (accommodations, p. 4) and the office's 2025 report.",
+  "items": [
+   {
+    "true": false,
+    "statement": "I need an RQTH to contact the disability office.",
+    "answer": "A first talk is possible without an RQTH. The office also accepts other documents, such as a doctor's recommendations."
+   },
+   {
+    "true": false,
+    "statement": "A disability is always visible.",
+    "answer": "It can be invisible. At Efrei, most supported situations involve invisible disabilities: dys disorders, chronic illnesses, mental health conditions…"
+   },
+   {
+    "true": false,
+    "statement": "I must automatically tell my employer about my RQTH.",
+    "answer": "Telling them is, in principle, your choice."
+   },
+   {
+    "true": false,
+    "statement": "HandiDiag can decide whether I'm entitled to an RQTH.",
+    "answer": "It only informs and guides. Only the MDPH decides."
+   },
+   {
+    "true": true,
+    "statement": "I can contact the disability office even if I don't know what help I need.",
+    "answer": "The first meeting is precisely for reviewing your needs."
+   },
+   {
+    "true": false,
+    "statement": "The disability office is a medical service.",
+    "answer": "The office is not a medical service and does not replace your practitioners. It relies on their recommendations to set up accommodations."
+   },
+   {
+    "true": false,
+    "statement": "An accommodation gives an unfair advantage.",
+    "answer": "An accommodation compensates for a difficulty, for fairness: it aims for suitable study and exam conditions, not an advantage."
+   },
+   {
+    "true": true,
+    "statement": "What I tell the disability office stays confidential.",
+    "answer": "Information is recorded in a follow-up file that only the disability office can access."
+   }
+  ]
+ },
+ "why": {
+  "summary": "Why this suggestion?",
+  "rule": "Rule {id}",
+  "source": "Source:",
+  "validated": "validated on {date}",
+  "tools_title": "Go further with your options"
+ },
+ "menu": {
+  "tools": "Tools",
+  "resources": "Resources",
+  "questionnaires": "Questionnaires",
+  "tools_group": "Practical tools",
+  "q_parcours": "Take stock: studies and work",
+  "q_parcours_text": "At most 12 questions. The right start if you don't know where to begin.",
+  "q_pole": "Do I need accommodations for my studies?",
+  "q_pole_text": "Find out whether the disability office can help (exams, classes, absences…).",
+  "q_rqth": "Do I need an RQTH?",
+  "q_rqth_text": "Find out whether an RQTH makes sense for your internship, work-study or job.",
+  "kit_group": "Procedures",
+  "kit": "Document kit",
+  "kit_text": "Official links, step-by-step guide and printable checklist.",
+  "info_group": "Understand",
+  "contacts_group": "Who to contact",
+  "r_efrei": "At Efrei: disability office and Career Center",
+  "r_national": "Organisations and associations",
+  "r_law": "What the law says"
+ },
+ "search": {
+  "open": "Search",
+  "label": "Search the site",
+  "placeholder": "E.g. extra time, RQTH, work-study…",
+  "close": "Close search",
+  "results": "{n} result(s)",
+  "none": "No results. Try another word, or ask the assistant.",
+  "hint": "Type at least 2 letters.",
+  "kind_tool": "Tool",
+  "kind_questionnaire": "Questionnaire",
+  "kind_page": "Page",
+  "kind_info": "Understand",
+  "kind_resource": "Resource",
+  "kind_myth": "True or false",
+  "kind_contact": "Contact"
+ },
+ "top": {
+  "label": "Back to top"
+ },
+ "assistant": {
+  "open": "A question?",
+  "title": "HandiDiag assistant",
+  "close": "Close the assistant",
+  "intro": "Hello! I give you the key facts and point you to where to find more on the site. I make no diagnosis.",
+  "privacy": "No artificial intelligence: I answer from the site's information. What you type is neither sent nor stored.",
+  "label": "Your question",
+  "placeholder": "E.g. how do I get extra time?",
+  "send": "Send",
+  "you": "You",
+  "bot": "Assistant",
+  "more": "To find out more:",
+  "found": "Here is what I found on the site:",
+  "fallback": "I don't have a ready answer. You can rephrase in a few words, take stock with the questionnaire, or contact the disability office.",
+  "fallback_links": [
+   {
+    "label": "Take stock",
+    "link": "/q/parcours/1"
+   },
+   {
+    "label": "Office contacts",
+    "link": "/resources",
+    "fragment": "r-efrei"
+   }
+  ],
+  "suggestions_label": "Common questions",
+  "suggestions": [
+   "I don't know where to start",
+   "What is the RQTH?",
+   "Getting extra time in exams",
+   "Contact the disability office",
+   "Must I tell my employer?"
+  ],
+  "intents": [
+   {
+    "id": "distress",
+    "priority": 10,
+    "keywords": [
+     "suicide",
+     "suicidaire",
+     "mourir",
+     "en finir",
+     "plus envie de vivre",
+     "envie de mourir",
+     "detresse",
+     "je vais mal",
+     "crise",
+     "me faire du mal",
+     "kill myself",
+     "want to die",
+     "distress",
+     "self harm",
+     "hurt myself"
+    ],
+    "answer": "I'm sorry you're going through this, and you don't have to face it alone. In France, 3114 (national suicide prevention line) answers 24/7, free of charge. If you are in immediate danger, call 15 or 112. The student health service can also see you.",
+    "links": [
+     {
+      "label": "School contacts",
+      "link": "/resources",
+      "fragment": "r-efrei"
+     }
+    ]
+   },
+   {
+    "id": "hello",
+    "priority": 0,
+    "keywords": [
+     "bonjour",
+     "salut",
+     "hello",
+     "coucou",
+     "bonsoir",
+     "hi",
+     "hey"
+    ],
+    "answer": "Hello! Ask me a question in a few words, for example \"extra time\", \"RQTH\" or \"contact the disability office\".",
+    "links": []
+   },
+   {
+    "id": "start",
+    "priority": 1,
+    "keywords": [
+     "commencer",
+     "par ou",
+     "perdu",
+     "je ne sais pas",
+     "quoi faire",
+     "aide moi",
+     "help",
+     "where to start",
+     "lost",
+     "don t know",
+     "orienter",
+     "orientation"
+    ],
+    "answer": "The easiest way: take stock in at most 12 questions, all optional. You'll find out whether the disability office can help with your studies and whether an RQTH may make sense for your internship or job.",
+    "links": [
+     {
+      "label": "Take stock",
+      "link": "/q/parcours/1"
+     },
+     {
+      "label": "Find support",
+      "link": "/simulateur"
+     }
+    ]
+   },
+   {
+    "id": "rqth",
+    "priority": 2,
+    "keywords": [
+     "rqth",
+     "reconnaissance",
+     "travailleur handicape",
+     "qualite de travailleur",
+     "recognition",
+     "disabled worker"
+    ],
+    "answer": "The RQTH is an administrative decision by the MDPH. It may open access to adjustments and support to find or keep a job. The request is personal and voluntary, and you never have to tell an employer.",
+    "links": [
+     {
+      "label": "Do I need an RQTH?",
+      "link": "/q/rqth/1"
+     },
+     {
+      "label": "Understanding the RQTH",
+      "link": "/info/rqth"
+     }
+    ]
+   },
+   {
+    "id": "pole",
+    "priority": 2,
+    "keywords": [
+     "pole",
+     "pole handicap",
+     "contacter",
+     "contact",
+     "rendez vous",
+     "rdv",
+     "referent",
+     "mission handicap",
+     "disability office",
+     "appointment",
+     "meeting"
+    ],
+    "answer": "The disability office supports students whose health affects their studies. The first meeting is confidential, in person or by video, and requires neither an RQTH nor knowing what help you need.",
+    "links": [
+     {
+      "label": "Office contacts",
+      "link": "/resources",
+      "fragment": "r-efrei"
+     },
+     {
+      "label": "Prepare my meeting",
+      "link": "/fiche-rendez-vous"
+     }
+    ]
+   },
+   {
+    "id": "exams",
+    "priority": 2,
+    "keywords": [
+     "examen",
+     "partiel",
+     "tiers temps",
+     "temps majore",
+     "temps supplementaire",
+     "controle",
+     "epreuve",
+     "oral",
+     "salle",
+     "exam",
+     "extra time",
+     "test"
+    ],
+    "answer": "For exams, the disability office can review accommodations: extra time, breaks, a separate room, a computer, adapted software… Ask early, well before the exams.",
+    "links": [
+     {
+      "label": "Find support",
+      "link": "/simulateur"
+     },
+     {
+      "label": "Need accommodations?",
+      "link": "/q/pole/1"
+     }
+    ]
+   },
+   {
+    "id": "documents",
+    "priority": 2,
+    "keywords": [
+     "justificatif",
+     "certificat",
+     "medecin",
+     "document",
+     "preuve",
+     "papier",
+     "preconisation",
+     "doctor",
+     "proof",
+     "paperwork"
+    ],
+    "answer": "Nothing to prepare for a first talk. For an accommodation, the office relies for example on a specialist's or approved doctor's recommendations, a record of accommodations already granted (baccalauréat, BTS…), or an RQTH.",
+    "links": [
+     {
+      "label": "Prepare my meeting",
+      "link": "/fiche-rendez-vous"
+     },
+     {
+      "label": "Document kit",
+      "link": "/kit"
+     }
+    ]
+   },
+   {
+    "id": "employer",
+    "priority": 2,
+    "keywords": [
+     "employeur",
+     "entreprise",
+     "patron",
+     "dire",
+     "reveler",
+     "le dire",
+     "cv",
+     "recruteur",
+     "manager",
+     "employer",
+     "company",
+     "disclose",
+     "tell"
+    ],
+    "answer": "Whether to tell a company about your situation is your choice, even if you have an RQTH. The disability office and the Career Center can help you decide what to say, and when.",
+    "links": [
+     {
+      "label": "True or false",
+      "link": "/vrai-ou-faux"
+     },
+     {
+      "label": "Career path",
+      "link": "/info/parcours-professionnel"
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "priority": 2,
+    "keywords": [
+     "alternance",
+     "alternant",
+     "stage",
+     "stagiaire",
+     "apprentissage",
+     "premier emploi",
+     "career center",
+     "job",
+     "internship",
+     "work study",
+     "emploi"
+    ],
+    "answer": "For an internship or work-study, spot early what might be an issue (hours, commute, workstation). The disability office can liaise with the company if you wish, and the Career Center helps with your search.",
+    "links": [
+     {
+      "label": "By year",
+      "link": "/etapes"
+     },
+     {
+      "label": "Take stock",
+      "link": "/q/parcours/1"
+     }
+    ]
+   },
+   {
+    "id": "mdph",
+    "priority": 2,
+    "keywords": [
+     "mdph",
+     "delai",
+     "combien de temps",
+     "dossier",
+     "demande",
+     "formulaire",
+     "cerfa",
+     "how long",
+     "application",
+     "form"
+    ],
+    "answer": "The RQTH is requested from the MDPH with a form and a medical certificate. Processing can take several months: if an internship or work-study is coming up, start early.",
+    "links": [
+     {
+      "label": "Document kit",
+      "link": "/kit"
+     },
+     {
+      "label": "Preparing an application",
+      "link": "/info/preparer-dossier"
+     }
+    ]
+   },
+   {
+    "id": "privacy",
+    "priority": 2,
+    "keywords": [
+     "confidentiel",
+     "confidentialite",
+     "donnees",
+     "anonyme",
+     "enregistre",
+     "sauvegarde",
+     "qui voit",
+     "secret",
+     "vie privee",
+     "privacy",
+     "data",
+     "anonymous",
+     "saved",
+     "stored"
+    ],
+    "answer": "HandiDiag stores nothing: your answers stay in your browser and disappear when you close the tab. At the disability office, information is kept in a file only the office can access.",
+    "links": [
+     {
+      "label": "True or false",
+      "link": "/vrai-ou-faux"
+     }
+    ]
+   },
+   {
+    "id": "funding",
+    "priority": 2,
+    "keywords": [
+     "aide financiere",
+     "agefiph",
+     "fiphfp",
+     "argent",
+     "financement",
+     "cap emploi",
+     "materiel",
+     "funding",
+     "money",
+     "equipment"
+    ],
+    "answer": "In the workplace, Agefiph (private sector) and FIPHFP (public sector) fund support, for example adapted equipment. Cap emploi helps with job searching. This support is often linked to an RQTH.",
+    "links": [
+     {
+      "label": "National organisations",
+      "link": "/resources",
+      "fragment": "r-national"
+     }
+    ]
+   },
+   {
+    "id": "invisible",
+    "priority": 1,
+    "keywords": [
+     "dys",
+     "dyslexie",
+     "dyspraxie",
+     "tdah",
+     "invisible",
+     "maladie",
+     "chronique",
+     "anxiete",
+     "depression",
+     "fatigue",
+     "concentration",
+     "migraine",
+     "endometriose",
+     "autisme",
+     "adhd",
+     "illness",
+     "anxiety",
+     "chronic"
+    ],
+    "answer": "Disability is often invisible: dys disorders, ADHD, chronic illnesses, mental health conditions… What matters is the impact on your studies, not the name of a condition. The disability office can talk it through with you.",
+    "links": [
+     {
+      "label": "Find support",
+      "link": "/simulateur"
+     },
+     {
+      "label": "Understanding disability",
+      "link": "/info/handicaps"
+     }
+    ]
+   }
+  ]
  }
 }

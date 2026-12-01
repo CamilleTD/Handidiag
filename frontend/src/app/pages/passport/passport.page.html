@@ -1,0 +1,84 @@
+<div class="narrow">
+  <p class="q-meta">{{ i18n.t('passport.subtitle') }}</p>
+  <h1>{{ i18n.t('passport.title') }}</h1>
+  <p class="lead">{{ i18n.t('passport.lead') }}</p>
+  <p class="notice">{{ i18n.t('passport.not_official') }}</p>
+
+  @let s = sheet();
+  <form class="panel passport" (submit)="$event.preventDefault()">
+    <div class="field">
+      <label for="pp-situations">{{ i18n.t('passport.situations') }}</label>
+      <p class="hint" id="pp-situations-hint">{{ i18n.t('passport.situations_hint') }}</p>
+      <textarea
+        id="pp-situations"
+        [rows]="rows(s.situations)"
+        aria-describedby="pp-situations-hint"
+        [value]="s.situations"
+        (input)="edit('situations', $event)"
+      ></textarea>
+    </div>
+    <div class="field">
+      <label for="pp-solutions">{{ i18n.t('passport.solutions') }}</label>
+      <p class="hint" id="pp-solutions-hint">{{ i18n.t('passport.solutions_hint') }}</p>
+      <textarea
+        id="pp-solutions"
+        [rows]="rows(s.solutions)"
+        aria-describedby="pp-solutions-hint"
+        [value]="s.solutions"
+        (input)="edit('solutions', $event)"
+      ></textarea>
+      <p class="field-link">
+        <a routerLink="/simulateur">{{ i18n.t('passport.from_sim') }}</a>
+      </p>
+    </div>
+    <div class="field">
+      <label for="pp-questions">{{ i18n.t('passport.questions') }}</label>
+      <p class="hint" id="pp-questions-hint">{{ i18n.t('passport.questions_hint') }}</p>
+      <textarea
+        id="pp-questions"
+        [rows]="rows(s.questions)"
+        aria-describedby="pp-questions-hint"
+        [value]="s.questions"
+        (input)="edit('questions', $event)"
+      ></textarea>
+    </div>
+    <div class="field">
+      <label for="pp-contact">{{ i18n.t('passport.contact') }}</label>
+      <select id="pp-contact" [value]="s.contact" (change)="edit('contact', $event)">
+        @for (c of contacts(); track c.key) {
+          <option [value]="c.key" [selected]="c.key === s.contact">{{ i18n.text(c.name) }}</option>
+        }
+        <option value="" [selected]="!s.contact">{{ i18n.t('passport.contact_other') }}</option>
+      </select>
+      @if (contact(); as c) {
+        <p class="hint">{{ i18n.text(c.role) }}</p>
+      }
+      @if (mailto(); as link) {
+        <p class="field-link">
+          <a [href]="link">{{ i18n.t('passport.write', { name: i18n.text(contact()!.name) }) }}</a>
+        </p>
+      }
+    </div>
+  </form>
+
+  <section aria-labelledby="pp-docs">
+    <h2 id="pp-docs">{{ i18n.t('passport.docs_title') }}</h2>
+    <p>{{ i18n.t('passport.docs_intro') }}</p>
+    <ul class="plain-list">
+      @for (item of i18n.list('passport.docs'); track $index) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+    <p class="hint">{{ i18n.t('passport.docs_source') }}</p>
+  </section>
+
+  <p class="notice" id="pp-warning">{{ i18n.t('passport.shared_warning') }}</p>
+  <div class="actions">
+    <button type="button" class="btn btn-primary" aria-describedby="pp-warning" (click)="pdf()">
+      <app-icon name="doc" /> {{ i18n.t('passport.pdf') }}
+    </button>
+    <button type="button" class="btn btn-quiet" (click)="clear()">
+      <app-icon name="trash" /> {{ i18n.t('passport.clear') }}
+    </button>
+  </div>
+</div>

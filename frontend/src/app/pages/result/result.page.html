@@ -44,7 +44,10 @@
         <h2 id="s-att">{{ i18n.t('result.attention_title') }}</h2>
         <ul class="plain-list">
           @for (flag of view.flags; track flag.key) {
-            <li [id]="'flag-' + flag.key">{{ i18n.text(flag.text) }}</li>
+            <li [id]="'flag-' + flag.key">
+              {{ i18n.text(flag.text) }}
+              <app-why [because]="flag.because" />
+            </li>
           }
         </ul>
       </section>
@@ -56,11 +59,26 @@
         <p class="notice">{{ i18n.t('result.todo_note') }}</p>
         <ul class="plain-list todo-list">
           @for (suggestion of view.suggestions; track suggestion.key) {
-            <li [id]="'todo-' + suggestion.key">{{ i18n.text(suggestion.text) }}</li>
+            <li [id]="'todo-' + suggestion.key">
+              {{ i18n.text(suggestion.text) }}
+              <app-why [because]="suggestion.because" />
+            </li>
           }
         </ul>
       </section>
     }
+
+    <section class="panel" aria-labelledby="s-tools">
+      <h2 id="s-tools">{{ i18n.t('why.tools_title') }}</h2>
+      <div class="actions">
+        <a class="btn btn-primary" routerLink="/fiche-rendez-vous"
+          ><app-icon name="doc" /> {{ i18n.t('tools.passport') }}</a
+        >
+        <a class="btn" routerLink="/simulateur">{{ i18n.t('tools.simulator') }}</a>
+        <a class="btn" routerLink="/etapes">{{ i18n.t('tools.stages') }}</a>
+        <a class="btn" routerLink="/vrai-ou-faux">{{ i18n.t('tools.myths') }}</a>
+      </div>
+    </section>
 
     @if (!quiz.optionalOpen() && quiz.optionalQuestions().length) {
       <section class="panel refine" aria-labelledby="s-refine">
@@ -94,6 +112,7 @@
         <ul class="plain-list">
           @for (reason of view.reasons; track reason.key) {
             <li>
+              <span class="why-rule">{{ i18n.t('why.rule', { id: reason.id }) }}</span>
               {{ i18n.text(reason.explanation) }}
               @if (reason.points > 0) {
                 <span class="pts">(+{{ points(reason.points) }})</span>

@@ -1,0 +1,31 @@
+@if (because().length) {
+  <details class="why">
+    <summary>{{ i18n.t('why.summary') }}</summary>
+    <ul>
+      @for (b of because(); track b.id) {
+        <li>
+          <span class="why-id">{{ i18n.t('why.rule', { id: b.id }) }}</span>
+          {{ i18n.text(b.rule.explanation) }}
+          @if (b.rule.source || b.rule.validated_on) {
+            <span class="why-meta">
+              @if (b.rule.source) {
+                {{ i18n.t('why.source') }}
+                @if (b.rule.source_url) {
+                  <a [href]="b.rule.source_url" target="_blank" rel="noopener noreferrer"
+                    >{{ i18n.text(b.rule.source)
+                    }}<span class="sr-only"> {{ i18n.t('ui.new_tab') }}</span></a
+                  >
+                } @else {
+                  {{ i18n.text(b.rule.source) }}
+                }
+              }
+              @if (b.rule.validated_on) {
+                · {{ i18n.t('why.validated', { date: date(b.rule.validated_on) }) }}
+              }
+            </span>
+          }
+        </li>
+      }
+    </ul>
+  </details>
+}

@@ -67,7 +67,8 @@
   "not_found_text": "Cette page n'existe pas ou a été déplacée.",
   "footer_disclaimer": "HandiDiag oriente et informe : ce n'est ni un diagnostic, ni une décision. Seule la MDPH peut reconnaître une situation de handicap.",
   "nav_info": "S'informer",
-  "view_site": "Voir le site public"
+  "view_site": "Voir le site public",
+  "nav_tools": "Outils"
  },
  "pages": {
   "info": "Comprendre la démarche RQTH",
@@ -79,7 +80,11 @@
   "admin": "Espace administrateur",
   "resources": "Ressources",
   "not_found": "Page introuvable",
-  "info_pages": "S'informer"
+  "info_pages": "S'informer",
+  "simulator": "Trouver des aides",
+  "passport": "Préparer mon rendez-vous",
+  "stages": "Selon mon année",
+  "myths": "Vrai ou faux"
  },
  "info": {
   "title": "Votre orientation RQTH, avant d'entrer dans le monde du travail",
@@ -90,13 +95,13 @@
   "does_title": "Ce que fait HandiDiag",
   "does": [
    "Il vous explique la démarche avec des mots simples.",
-   "Il vous demande d'abord si vous êtes suivi(e) par le pôle handicap. Si oui, il passe aux questions sur la RQTH. Si non, il vous propose de voir (quelques questions) si le pôle peut vous être utile, puis vous laisse choisir : continuer vers la RQTH ou terminer ici.",
+   "Il vous pose au plus 12 questions, toutes facultatives, sur des situations concrètes (examens, concentration, énergie, stage…) et jamais sur une maladie. Selon vos réponses, il explore deux axes indépendants : vos études avec le pôle handicap, et votre stage, votre alternance ou votre emploi avec la RQTH.",
    "Il vous dit s'il peut être utile d'en parler, et à qui : le pôle handicap pour vos études, le Career Center pour le monde du travail.",
    "Il vous donne un kit pour avancer, et des ressources à l'école, au niveau national et dans la loi."
   ],
   "does_falc": [
    "Il explique la démarche avec des mots simples.",
-   "Il demande d'abord si le pôle handicap vous suit. Si oui, il pose des questions sur la RQTH. Si non, il propose de voir si le pôle peut vous aider. Vous choisissez ensuite : continuer ou arrêter.",
+   "Il pose au plus 12 questions. Elles parlent de situations, pas de maladies. Il regarde vos études et votre futur travail.",
    "Il dit s'il peut être utile d'en parler, et à qui.",
    "Il donne des liens officiels, des contacts et une liste de choses à faire."
   ],
@@ -128,7 +133,7 @@
   ],
   "stats_label": "J'accepte de contribuer aux statistiques anonymes (compteurs agrégés, sans lien avec mes réponses détaillées).",
   "start": "Commencer le questionnaire",
-  "start_hint": "Entre 8 et 13 questions, environ 6 minutes. Chaque question peut être passée avec « Je préfère ne pas répondre ».",
+  "start_hint": "12 questions au maximum, souvent 8 ou 9, environ 5 minutes. Chaque question peut être passée.",
   "kit_link": "Voir directement le kit documentaire",
   "path_title": "Votre parcours en 4 étapes",
   "path": [
@@ -369,5 +374,788 @@
   "menu": "Pages thématiques",
   "open_link": "Consulter la ressource",
   "open_pdf": "Ouvrir le document PDF"
+ },
+ "tools": {
+  "title": "Des outils pour passer du doute à l'action",
+  "lead": "Accessibles sans questionnaire, sans compte. Rien n'est envoyé ni conservé.",
+  "menu_label": "Outils",
+  "simulator": "Quelles aides pour mes difficultés ?",
+  "simulator_nav": "Trouver des aides",
+  "simulator_text": "Cochez ce qui vous est difficile (examens, concentration, fatigue…) et découvrez les aménagements possibles à l'Efrei.",
+  "passport": "Préparer mon rendez-vous au pôle handicap",
+  "passport_nav": "Préparer mon rendez-vous",
+  "passport_text": "Une fiche à remplir pour savoir quoi dire et quoi demander lors du premier entretien.",
+  "stages": "Que faire selon mon année ?",
+  "stages_nav": "Selon mon année",
+  "stages_text": "1re année, stage, alternance, premier emploi : les démarches utiles à chaque étape.",
+  "myths": "Vrai ou faux : les idées reçues",
+  "myths_nav": "Vrai ou faux",
+  "myths_text": "RQTH, pôle handicap, employeur : démêlez le vrai du faux en un clic.",
+  "open": "Ouvrir"
+ },
+ "sim": {
+  "title": "Quelles solutions pourrais-je explorer ?",
+  "lead": "Cochez les situations dans lesquelles vous rencontrez des difficultés. Inutile d'en expliquer l'origine médicale : seules les situations comptent.",
+  "legend": "Je rencontre des difficultés pour…",
+  "group_academic": "Situations académiques",
+  "group_daily": "Situations du quotidien et professionnelles",
+  "prefilled": "Les situations cochées dans le questionnaire ont été reprises. Vous pouvez les modifier.",
+  "results_title": "Pistes à discuter avec le pôle handicap",
+  "results_empty": "Cochez au moins une situation pour voir les pistes correspondantes.",
+  "results_count": "{n} situation(s) sélectionnée(s)",
+  "col_situation": "Situation",
+  "col_options": "Pistes à discuter",
+  "col_who": "Avec qui",
+  "who_pole": "Pôle handicap",
+  "who_both": "Pôle handicap et Career Center",
+  "disclaimer": "Ces pistes sont informatives. Leur mise en place dépend de l'étude de votre situation par les interlocuteurs compétents.",
+  "source": "Source : fiche d'information du pôle handicap Efrei (aménagements, p. 4) et bilan 2025 du pôle.",
+  "to_passport": "Préparer mon rendez-vous avec ces pistes",
+  "clear": "Tout décocher",
+  "situations": [
+   {
+    "key": "exams",
+    "group": "academic",
+    "label": "Passer des examens",
+    "difficulty": "Terminer mes examens dans le temps imparti",
+    "options": [
+     "Temps majoré (tiers-temps)",
+     "Temps de pause",
+     "Adaptation des modalités d'évaluation, y compris en anglais (LV1)"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "writing",
+    "group": "academic",
+    "label": "Lire, écrire ou prendre des notes",
+    "difficulty": "Écrire ou prendre des notes",
+    "options": [
+     "Ordinateur pour les épreuves écrites",
+     "Logiciel spécifique",
+     "Assistant d'examen",
+     "Non-pénalisation de l'orthographe et de la grammaire"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "courses",
+    "group": "academic",
+    "label": "Suivre les cours",
+    "difficulty": "Suivre les cours dans de bonnes conditions",
+    "options": [
+     "Documents adaptés",
+     "Placement spécifique dans la salle",
+     "Logiciel adapté",
+     "Consignes transmises aux équipes pédagogiques si besoin"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "focus",
+    "group": "academic",
+    "label": "Se concentrer",
+    "difficulty": "Rester concentré(e), surtout pendant les épreuves",
+    "options": [
+     "Salle particulière, au calme",
+     "Temps de pause",
+     "Temps majoré (tiers-temps)"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "communicate",
+    "group": "academic",
+    "label": "Communiquer",
+    "difficulty": "Prendre la parole ou communiquer",
+    "options": [
+     "Préparation et passation adaptées des épreuves orales",
+     "Aide à la communication",
+     "Aide humaine pour reformuler les consignes"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "attendance",
+    "group": "academic",
+    "label": "Être présent(e) régulièrement",
+    "difficulty": "Assister régulièrement aux cours",
+    "options": [
+     "Traitement spécifique des absences ou des retards",
+     "Adaptation de l'organisation"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "intl",
+    "group": "academic",
+    "label": "Partir en mobilité internationale",
+    "difficulty": "Effectuer une mobilité internationale",
+    "options": [
+     "Étude des difficultés avec le pôle",
+     "Dérogation avec travail compensatoire, si elle est accordée"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "energy",
+    "group": "daily",
+    "label": "Gérer son énergie",
+    "difficulty": "Gérer ma fatigue ou mes douleurs",
+    "options": [
+     "Temps de pause",
+     "Traitement spécifique des absences ou des retards",
+     "Organisation adaptée des épreuves"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "mobility",
+    "group": "daily",
+    "label": "Se déplacer",
+    "difficulty": "Me déplacer ou accéder aux salles",
+    "options": [
+     "Placement spécifique",
+     "Matériel technique adapté",
+     "Accès facilité aux salles d'examen"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "organize",
+    "group": "daily",
+    "label": "Organiser son quotidien",
+    "difficulty": "Organiser mon travail et mon emploi du temps",
+    "options": [
+     "Adaptation de l'organisation",
+     "Logiciel adapté (planification, synthèse vocale)",
+     "Échange avec les équipes pédagogiques si besoin"
+    ],
+    "who": "pole"
+   },
+   {
+    "key": "internship",
+    "group": "daily",
+    "label": "Effectuer un stage ou une alternance",
+    "difficulty": "Préparer mon stage ou mon alternance",
+    "options": [
+     "Pôle handicap : lien avec le lieu de stage ou d'alternance",
+     "Career Center : préparer la recherche et les entretiens",
+     "Information sur la RQTH"
+    ],
+    "who": "both"
+   }
+  ]
+ },
+ "passport": {
+  "title": "Mon prochain rendez-vous",
+  "subtitle": "Fiche personnelle de préparation",
+  "lead": "Notez ce dont vous voulez parler. Cette fiche vous aide à formuler vos besoins et à réduire l'appréhension du premier rendez-vous.",
+  "not_official": "Cette fiche n'est ni un certificat, ni un document officiel, ni un dossier transmis au pôle handicap. Elle est créée dans votre navigateur et disparaît quand vous fermez l'onglet, sauf si vous choisissez de l'exporter.",
+  "situations": "Les situations dont je souhaite parler",
+  "situations_hint": "Exemple : gestion du temps pendant les examens, fatigue pendant les journées de cours.",
+  "solutions": "Les solutions que je souhaite explorer",
+  "solutions_hint": "Exemple : temps majoré, pauses, adaptation de l'organisation.",
+  "questions": "Les questions que je souhaite poser",
+  "questions_hint": "Ajoutez vos propres questions, une par ligne.",
+  "default_questions": [
+   "Quels justificatifs dois-je préparer ?",
+   "Combien de temps faut-il pour mettre en place un aménagement ?"
+  ],
+  "stage_questions": {
+   "first_year": "Comment se passe la première année avec des aménagements ?",
+   "studies": "Mes aménagements peuvent-ils évoluer en cours de cursus ?",
+   "internship": "Comment anticiper mon prochain stage ?",
+   "alternance": "Qui contacter dans l'entreprise pendant mon alternance ?",
+   "job": "Une RQTH peut-elle m'aider pour mon premier emploi ?"
+  },
+  "contact": "Mon interlocuteur",
+  "contact_other": "Autre (à préciser dans les questions)",
+  "write": "Écrire à {name}",
+  "mail_subject": "Demande de rendez-vous avec le pôle handicap",
+  "docs_title": "Bon à savoir sur les justificatifs",
+  "docs_intro": "Vous n'avez rien à préparer pour un premier échange. Pour mettre en place un aménagement, le pôle s'appuie sur l'un de ces documents :",
+  "docs": [
+   "Fiche officielle des aménagements d'épreuves déjà obtenus (baccalauréat, BTS…) : valable 2 ans.",
+   "Préconisations d'un médecin agréé CDAPH, d'un médecin spécialiste, ou de la médecine du travail si vous êtes alternant(e).",
+   "Certificat d'un médecin généraliste, de façon temporaire, en attendant un rendez-vous avec l'un des médecins ci-dessus.",
+   "Reconnaissance officielle du handicap (RQTH) accompagnée de préconisations d'aménagement."
+  ],
+  "docs_source": "Source : fiche d'information du pôle handicap Efrei, p. 3.",
+  "shared_warning": "Attention : si vous téléchargez cette fiche sur un ordinateur partagé, le fichier pourra rester accessible sur cet appareil.",
+  "pdf": "Télécharger la fiche (PDF)",
+  "print": "Imprimer",
+  "clear": "Effacer la fiche",
+  "from_sim": "Compléter avec le simulateur",
+  "pdf_note": "Fiche personnelle, non officielle. Générée sur votre appareil par HandiDiag."
+ },
+ "stages": {
+  "title": "HandiDiag tout au long du parcours étudiant",
+  "lead": "L'intérêt d'une démarche n'est pas le même en première année et à quelques mois du diplôme. Revenez à chaque étape : sans compte ni historique.",
+  "current": "Votre étape (d'après le questionnaire)",
+  "actions": "Ce que vous pouvez faire",
+  "link_simulator": "Trouver des aides",
+  "link_passport": "Préparer mon rendez-vous",
+  "link_myths": "Vrai ou faux",
+  "link_questionnaire": "Questionnaire",
+  "link_kit": "Kit documentaire",
+  "link_resources": "Ressources",
+  "items": [
+   {
+    "key": "first_year",
+    "title": "Entrée dans l'enseignement supérieur",
+    "focus": "Découvrir le pôle handicap, comprendre ses droits et préparer ses aménagements.",
+    "actions": [
+     "Prendre contact avec le pôle avant les premiers partiels",
+     "Rassembler les documents que vous avez déjà (ex. aménagements du bac)",
+     "Lire les idées reçues pour lever les doutes"
+    ],
+    "links": [
+     "myths",
+     "simulator"
+    ]
+   },
+   {
+    "key": "studies",
+    "title": "Poursuite des études",
+    "focus": "Adapter les conditions d'apprentissage et d'évaluation.",
+    "actions": [
+     "Explorer les aménagements possibles avec le simulateur",
+     "Demander une réévaluation si vos besoins changent",
+     "Préparer votre rendez-vous avec la fiche"
+    ],
+    "links": [
+     "simulator",
+     "passport"
+    ]
+   },
+   {
+    "key": "internship",
+    "title": "Premier stage",
+    "focus": "Identifier les besoins dans un environnement professionnel.",
+    "actions": [
+     "Repérer ce qui pourrait poser question : horaires, trajets, poste, outils",
+     "En parler au pôle handicap, qui peut faire le lien avec le lieu de stage",
+     "Parler ou non de sa situation à l'entreprise reste votre choix"
+    ],
+    "links": [
+     "questionnaire",
+     "passport"
+    ]
+   },
+   {
+    "key": "alternance",
+    "title": "Alternance",
+    "focus": "Comprendre les interlocuteurs en entreprise et les démarches possibles.",
+    "actions": [
+     "Côté entreprise : référent handicap et médecine du travail",
+     "Côté école : pôle handicap et Career Center",
+     "Se renseigner sur la RQTH, qui peut ouvrir des aides selon les cas"
+    ],
+    "links": [
+     "questionnaire",
+     "kit"
+    ]
+   },
+   {
+    "key": "job",
+    "title": "Insertion professionnelle",
+    "focus": "Découvrir la RQTH, les dispositifs d'accompagnement et les ressources pour l'emploi.",
+    "actions": [
+     "Anticiper : une demande de RQTH peut prendre plusieurs mois",
+     "Le Career Center accompagne la recherche d'emploi",
+     "Agefiph et Cap emploi proposent des aides et un accompagnement"
+    ],
+    "links": [
+     "kit",
+     "resources"
+    ]
+   }
+  ]
+ },
+ "myths": {
+  "title": "Vrai ou faux ?",
+  "lead": "La peur du jugement empêche souvent de franchir le pas. Sélectionnez une affirmation pour découvrir la réponse.",
+  "true": "Vrai.",
+  "false": "Faux.",
+  "show_all": "Afficher toutes les réponses",
+  "hide_all": "Masquer les réponses",
+  "source": "Source : fiche d'information du pôle handicap Efrei (aménagements, p. 4) et bilan 2025 du pôle.",
+  "items": [
+   {
+    "true": false,
+    "statement": "Je dois avoir une RQTH pour contacter le pôle handicap.",
+    "answer": "Un premier échange est possible sans RQTH. Le pôle accepte aussi d'autres justificatifs, comme les préconisations d'un médecin."
+   },
+   {
+    "true": false,
+    "statement": "Le handicap est nécessairement visible.",
+    "answer": "Il peut être invisible. À l'Efrei, la majorité des situations accompagnées concerne des handicaps invisibles : troubles dys, maladies invalidantes, troubles psychiques…"
+   },
+   {
+    "true": false,
+    "statement": "Je dois automatiquement informer mon employeur de ma RQTH.",
+    "answer": "Cette communication relève en principe de votre choix."
+   },
+   {
+    "true": false,
+    "statement": "HandiDiag peut décider si j'ai droit à une RQTH.",
+    "answer": "Il informe et oriente uniquement. Seule la MDPH décide."
+   },
+   {
+    "true": true,
+    "statement": "Je peux contacter le pôle handicap même si je ne sais pas de quelles aides j'ai besoin.",
+    "answer": "Le premier entretien permet justement d'étudier vos besoins."
+   },
+   {
+    "true": false,
+    "statement": "Le pôle handicap est un service médical.",
+    "answer": "Le pôle n'est pas un service médical et ne remplace pas vos praticiens. Il s'appuie sur leurs préconisations pour mettre en place des aménagements."
+   },
+   {
+    "true": false,
+    "statement": "Un aménagement donne un avantage injuste.",
+    "answer": "Un aménagement compense une difficulté, dans une logique d'équité : il vise des conditions d'études et d'examen adaptées, pas un avantage."
+   },
+   {
+    "true": true,
+    "statement": "Ce que je dis au pôle handicap reste confidentiel.",
+    "answer": "Les informations sont notées dans une fiche de suivi accessible uniquement au pôle handicap."
+   }
+  ]
+ },
+ "why": {
+  "summary": "Pourquoi cette suggestion ?",
+  "rule": "Règle {id}",
+  "source": "Source :",
+  "validated": "validée le {date}",
+  "tools_title": "Aller plus loin avec vos pistes"
+ },
+ "menu": {
+  "tools": "Outils",
+  "resources": "Ressources",
+  "questionnaires": "Questionnaires",
+  "tools_group": "Outils pratiques",
+  "q_parcours": "Faire le point : études et travail",
+  "q_parcours_text": "12 questions max. Le bon départ si vous ne savez pas par où commencer.",
+  "q_pole": "Besoin d'aménagements pour mes études ?",
+  "q_pole_text": "Savoir si le pôle handicap peut vous aider (examens, cours, absences…).",
+  "q_rqth": "Besoin d'une RQTH ?",
+  "q_rqth_text": "Savoir si une RQTH a du sens pour votre stage, votre alternance ou votre emploi.",
+  "kit_group": "Démarches",
+  "kit": "Kit documentaire",
+  "kit_text": "Liens officiels, guide pas à pas et checklist imprimable.",
+  "info_group": "Comprendre",
+  "contacts_group": "Qui contacter",
+  "r_efrei": "À l'Efrei : pôle handicap et Career Center",
+  "r_national": "Organismes et associations",
+  "r_law": "Ce que dit la loi"
+ },
+ "search": {
+  "open": "Rechercher",
+  "label": "Rechercher sur le site",
+  "placeholder": "Ex. : tiers-temps, RQTH, alternance…",
+  "close": "Fermer la recherche",
+  "results": "{n} résultat(s)",
+  "none": "Aucun résultat. Essayez un autre mot, ou demandez à l'assistant.",
+  "hint": "Tapez au moins 2 lettres.",
+  "kind_tool": "Outil",
+  "kind_questionnaire": "Questionnaire",
+  "kind_page": "Page",
+  "kind_info": "Comprendre",
+  "kind_resource": "Ressource",
+  "kind_myth": "Vrai ou faux",
+  "kind_contact": "Contact"
+ },
+ "top": {
+  "label": "Revenir en haut de la page"
+ },
+ "assistant": {
+  "open": "Une question ?",
+  "title": "Assistant HandiDiag",
+  "close": "Fermer l'assistant",
+  "intro": "Bonjour ! Je vous donne l'essentiel à savoir et je vous indique où trouver plus d'informations sur le site. Je ne pose aucun diagnostic.",
+  "privacy": "Sans intelligence artificielle : je réponds à partir des informations du site. Ce que vous tapez n'est ni envoyé ni enregistré.",
+  "label": "Votre question",
+  "placeholder": "Ex. : comment avoir un tiers-temps ?",
+  "send": "Envoyer",
+  "you": "Vous",
+  "bot": "Assistant",
+  "more": "Pour en savoir plus :",
+  "found": "Voici ce que j'ai trouvé sur le site :",
+  "fallback": "Je n'ai pas de réponse toute prête. Vous pouvez reformuler en quelques mots, faire le point avec le questionnaire, ou contacter le pôle handicap.",
+  "fallback_links": [
+   {
+    "label": "Faire le point",
+    "link": "/q/parcours/1"
+   },
+   {
+    "label": "Contacts du pôle",
+    "link": "/resources",
+    "fragment": "r-efrei"
+   }
+  ],
+  "suggestions_label": "Questions fréquentes",
+  "suggestions": [
+   "Je ne sais pas par où commencer",
+   "C'est quoi la RQTH ?",
+   "Avoir un tiers-temps aux examens",
+   "Contacter le pôle handicap",
+   "Dois-je le dire à mon employeur ?"
+  ],
+  "intents": [
+   {
+    "id": "distress",
+    "priority": 10,
+    "keywords": [
+     "suicide",
+     "suicidaire",
+     "mourir",
+     "en finir",
+     "plus envie de vivre",
+     "envie de mourir",
+     "detresse",
+     "je vais mal",
+     "crise",
+     "me faire du mal",
+     "kill myself",
+     "want to die",
+     "distress",
+     "self harm",
+     "hurt myself"
+    ],
+    "answer": "Je suis désolé que vous traversiez ça, et vous n'avez pas à le traverser seul(e). En France, le 3114 (numéro national de prévention du suicide) répond 24 h/24, gratuitement. En cas de danger immédiat, appelez le 15 ou le 112. Le service de santé étudiante peut aussi vous recevoir.",
+    "links": [
+     {
+      "label": "Contacts à l'école",
+      "link": "/resources",
+      "fragment": "r-efrei"
+     }
+    ]
+   },
+   {
+    "id": "hello",
+    "priority": 0,
+    "keywords": [
+     "bonjour",
+     "salut",
+     "hello",
+     "coucou",
+     "bonsoir",
+     "hi",
+     "hey"
+    ],
+    "answer": "Bonjour ! Posez-moi une question en quelques mots, par exemple « tiers-temps », « RQTH » ou « contacter le pôle handicap ».",
+    "links": []
+   },
+   {
+    "id": "start",
+    "priority": 1,
+    "keywords": [
+     "commencer",
+     "par ou",
+     "perdu",
+     "je ne sais pas",
+     "quoi faire",
+     "aide moi",
+     "help",
+     "where to start",
+     "lost",
+     "don t know",
+     "orienter",
+     "orientation"
+    ],
+    "answer": "Le plus simple : faites le point en 12 questions au maximum, toutes facultatives. Vous saurez si le pôle handicap peut vous aider pour vos études et si une RQTH peut avoir du sens pour votre stage ou votre emploi.",
+    "links": [
+     {
+      "label": "Faire le point",
+      "link": "/q/parcours/1"
+     },
+     {
+      "label": "Trouver des aides",
+      "link": "/simulateur"
+     }
+    ]
+   },
+   {
+    "id": "rqth",
+    "priority": 2,
+    "keywords": [
+     "rqth",
+     "reconnaissance",
+     "travailleur handicape",
+     "qualite de travailleur",
+     "recognition",
+     "disabled worker"
+    ],
+    "answer": "La RQTH est une décision administrative de la MDPH. Elle peut ouvrir l'accès à des aménagements et à des aides pour trouver ou garder un emploi. La demande est personnelle et volontaire, et vous n'êtes jamais obligé(e) d'en parler à un employeur.",
+    "links": [
+     {
+      "label": "Besoin d'une RQTH ?",
+      "link": "/q/rqth/1"
+     },
+     {
+      "label": "Comprendre la RQTH",
+      "link": "/info/rqth"
+     }
+    ]
+   },
+   {
+    "id": "pole",
+    "priority": 2,
+    "keywords": [
+     "pole",
+     "pole handicap",
+     "contacter",
+     "contact",
+     "rendez vous",
+     "rdv",
+     "referent",
+     "mission handicap",
+     "disability office",
+     "appointment",
+     "meeting"
+    ],
+    "answer": "Le pôle handicap accompagne les étudiants dont la santé a un impact sur les études. Le premier entretien est confidentiel, en présentiel ou en visio, et ne demande ni RQTH ni de savoir de quelle aide vous avez besoin.",
+    "links": [
+     {
+      "label": "Contacts du pôle",
+      "link": "/resources",
+      "fragment": "r-efrei"
+     },
+     {
+      "label": "Préparer mon rendez-vous",
+      "link": "/fiche-rendez-vous"
+     }
+    ]
+   },
+   {
+    "id": "exams",
+    "priority": 2,
+    "keywords": [
+     "examen",
+     "partiel",
+     "tiers temps",
+     "temps majore",
+     "temps supplementaire",
+     "controle",
+     "epreuve",
+     "oral",
+     "salle",
+     "exam",
+     "extra time",
+     "test"
+    ],
+    "answer": "Pour les examens, le pôle handicap peut étudier des aménagements : temps majoré, temps de pause, salle particulière, ordinateur, logiciel adapté… Faites la demande tôt, bien avant les épreuves.",
+    "links": [
+     {
+      "label": "Trouver des aides",
+      "link": "/simulateur"
+     },
+     {
+      "label": "Besoin d'aménagements ?",
+      "link": "/q/pole/1"
+     }
+    ]
+   },
+   {
+    "id": "documents",
+    "priority": 2,
+    "keywords": [
+     "justificatif",
+     "certificat",
+     "medecin",
+     "document",
+     "preuve",
+     "papier",
+     "preconisation",
+     "doctor",
+     "proof",
+     "paperwork"
+    ],
+    "answer": "Rien n'est à préparer pour un premier échange. Pour un aménagement, le pôle s'appuie par exemple sur les préconisations d'un médecin spécialiste ou agréé, sur une fiche d'aménagements déjà obtenus (bac, BTS…), ou sur une RQTH.",
+    "links": [
+     {
+      "label": "Préparer mon rendez-vous",
+      "link": "/fiche-rendez-vous"
+     },
+     {
+      "label": "Kit documentaire",
+      "link": "/kit"
+     }
+    ]
+   },
+   {
+    "id": "employer",
+    "priority": 2,
+    "keywords": [
+     "employeur",
+     "entreprise",
+     "patron",
+     "dire",
+     "reveler",
+     "le dire",
+     "cv",
+     "recruteur",
+     "manager",
+     "employer",
+     "company",
+     "disclose",
+     "tell"
+    ],
+    "answer": "Parler ou non de votre situation à une entreprise reste votre choix, y compris si vous avez une RQTH. Le pôle handicap et le Career Center peuvent vous aider à décider quoi dire, et quand.",
+    "links": [
+     {
+      "label": "Vrai ou faux",
+      "link": "/vrai-ou-faux"
+     },
+     {
+      "label": "Parcours professionnel",
+      "link": "/info/parcours-professionnel"
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "priority": 2,
+    "keywords": [
+     "alternance",
+     "alternant",
+     "stage",
+     "stagiaire",
+     "apprentissage",
+     "premier emploi",
+     "career center",
+     "job",
+     "internship",
+     "work study",
+     "emploi"
+    ],
+    "answer": "Pour un stage ou une alternance, repérez tôt ce qui pourrait poser question (horaires, trajets, poste). Le pôle handicap fait le lien avec l'entreprise si vous le souhaitez, et le Career Center vous aide pour la recherche.",
+    "links": [
+     {
+      "label": "Selon mon année",
+      "link": "/etapes"
+     },
+     {
+      "label": "Faire le point",
+      "link": "/q/parcours/1"
+     }
+    ]
+   },
+   {
+    "id": "mdph",
+    "priority": 2,
+    "keywords": [
+     "mdph",
+     "delai",
+     "combien de temps",
+     "dossier",
+     "demande",
+     "formulaire",
+     "cerfa",
+     "how long",
+     "application",
+     "form"
+    ],
+    "answer": "La RQTH se demande à la MDPH avec un formulaire et un certificat médical. Le traitement peut prendre plusieurs mois : si un stage ou une alternance approche, mieux vaut s'y prendre tôt.",
+    "links": [
+     {
+      "label": "Kit documentaire",
+      "link": "/kit"
+     },
+     {
+      "label": "Préparer un dossier",
+      "link": "/info/preparer-dossier"
+     }
+    ]
+   },
+   {
+    "id": "privacy",
+    "priority": 2,
+    "keywords": [
+     "confidentiel",
+     "confidentialite",
+     "donnees",
+     "anonyme",
+     "enregistre",
+     "sauvegarde",
+     "qui voit",
+     "secret",
+     "vie privee",
+     "privacy",
+     "data",
+     "anonymous",
+     "saved",
+     "stored"
+    ],
+    "answer": "HandiDiag n'enregistre rien : vos réponses restent dans votre navigateur et disparaissent quand vous fermez l'onglet. Au pôle handicap, les informations sont notées dans une fiche accessible uniquement au pôle.",
+    "links": [
+     {
+      "label": "Vrai ou faux",
+      "link": "/vrai-ou-faux"
+     }
+    ]
+   },
+   {
+    "id": "funding",
+    "priority": 2,
+    "keywords": [
+     "aide financiere",
+     "agefiph",
+     "fiphfp",
+     "argent",
+     "financement",
+     "cap emploi",
+     "materiel",
+     "funding",
+     "money",
+     "equipment"
+    ],
+    "answer": "Dans le monde du travail, l'Agefiph (secteur privé) et le FIPHFP (fonction publique) financent des aides, par exemple du matériel adapté. Cap emploi accompagne la recherche d'emploi. Ces aides sont souvent liées à une RQTH.",
+    "links": [
+     {
+      "label": "Organismes nationaux",
+      "link": "/resources",
+      "fragment": "r-national"
+     }
+    ]
+   },
+   {
+    "id": "invisible",
+    "priority": 1,
+    "keywords": [
+     "dys",
+     "dyslexie",
+     "dyspraxie",
+     "tdah",
+     "invisible",
+     "maladie",
+     "chronique",
+     "anxiete",
+     "depression",
+     "fatigue",
+     "concentration",
+     "migraine",
+     "endometriose",
+     "autisme",
+     "adhd",
+     "illness",
+     "anxiety",
+     "chronic"
+    ],
+    "answer": "Le handicap est souvent invisible : troubles dys, TDAH, maladies chroniques, troubles psychiques… Ce qui compte, c'est l'impact sur vos études, pas le nom d'un trouble. Le pôle handicap peut en parler avec vous.",
+    "links": [
+     {
+      "label": "Trouver des aides",
+      "link": "/simulateur"
+     },
+     {
+      "label": "Comprendre les situations de handicap",
+      "link": "/info/handicaps"
+     }
+    ]
+   }
+  ]
  }
 }

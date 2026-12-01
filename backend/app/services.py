@@ -57,6 +57,9 @@ def rule_out(rule: Rule) -> dict[str, Any]:
         "key": rule.key,
         "condition": rule.condition,
         "explanation": rule.explanation,
+        "source": rule.source,
+        "source_url": rule.source_url,
+        "validated_on": rule.validated_on.isoformat() if rule.validated_on else None,
         "flags": [f.key for f in rule.flags],
         "suggestions": [s.key for s in rule.suggestions],
         "contacts": [link.contact.key for link in rule.contacts],
@@ -216,6 +219,11 @@ async def draft_snapshot(q: Questionnaire) -> dict[str, Any]:
                 "points": usage.points,
                 "override": usage.override_outcome.key if usage.override_outcome else None,
                 "explanation": usage.rule.explanation,
+                "source": usage.rule.source,
+                "source_url": usage.rule.source_url,
+                "validated_on": (
+                    usage.rule.validated_on.isoformat() if usage.rule.validated_on else None
+                ),
                 "flags": [f.key for f in usage.rule.flags],
                 "suggestions": [s.key for s in usage.rule.suggestions],
                 "contacts": [link.contact.key for link in usage.rule.contacts],
@@ -234,8 +242,21 @@ async def draft_snapshot(q: Questionnaire) -> dict[str, Any]:
     }
 
 
+RULE_METADATA = ("source", "source_url", "validated_on")
+
+
 def comparable(snapshot: dict[str, Any]) -> dict[str, Any]:
-    return {k: v for k, v in snapshot.items() if k not in ("version", "published_at")}
+    """Partie comparable d'une copie : sans numéro de version ni métadonnées de règle vides.
+
+    Les versions publiées avant l'ajout des sources n'ont pas ces champs : une valeur vide ne
+    doit pas être vue comme une modification.
+    """
+    data = {k: v for k, v in snapshot.items() if k not in ("version", "published_at")}
+    data["rules"] = [
+        {k: v for k, v in rule.items() if not (k in RULE_METADATA and v is None)}
+        for rule in data.get("rules", [])
+    ]
+    return data
 
 
 def catalog_of(snapshot: dict[str, Any]) -> Catalog:

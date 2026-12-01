@@ -22,7 +22,8 @@ async def find(admin, path, key):
 async def test_public_content_lists_published_questionnaires(client):
     data = (await client.get("/api/content")).json()
     assert [(q["key"], q["featured"]) for q in data["questionnaires"]] == [
-        ("pole", True),
+        ("parcours", True),
+        ("pole", False),
         ("rqth", False),
     ]
     rqth = (await client.get("/api/questionnaires/rqth")).json()

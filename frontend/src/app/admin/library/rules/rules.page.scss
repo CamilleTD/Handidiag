@@ -1,0 +1,14 @@
+.audit {
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--sun);
+  border-radius: var(--radius);
+  padding: 0.6rem 1rem;
+  margin: 0.8rem 0;
+}
+.audit h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+}
+.audit p {
+  margin: 0 0 0.4rem;
+}

@@ -3,6 +3,7 @@
 import json
 import logging
 import secrets
+from datetime import date
 from pathlib import Path
 
 from tortoise.transactions import in_transaction
@@ -52,8 +53,14 @@ async def seed_library(data: dict) -> None:
     suggestions = {s.key: s for s in await Suggestion.all()}
     contacts = {c.key: c for c in await Contact.all()}
     for item in data["rules"]:
+        validated = item.get("validated_on")
         rule = await Rule.create(
-            key=item["key"], condition=item["condition"], explanation=item["explanation"]
+            key=item["key"],
+            condition=item["condition"],
+            explanation=item["explanation"],
+            source=item.get("source"),
+            source_url=item.get("source_url"),
+            validated_on=date.fromisoformat(validated) if validated else None,
         )
         if item["flags"]:
             await rule.flags.add(*(flags[k] for k in item["flags"]))
@@ -110,7 +117,11 @@ async def seed_questionnaires(data: dict) -> list[Questionnaire]:
                 title=o["title"],
                 body=o["body"],
                 body_falc=o["body_falc"],
-                next_questionnaire=created.get(o["next"]) if o["next"] else None,
+                next_questionnaire=(
+                    (created.get(o["next"]) or await Questionnaire.get_or_none(key=o["next"]))
+                    if o["next"]
+                    else None
+                ),
             )
             await OutcomeContact.bulk_create(
                 [
@@ -158,6 +169,39 @@ async def seed_content(path: Path = CONTENT_FILE) -> bool:
     return True
 
 
+async def seed_missing(path: Path = CONTENT_FILE) -> list[str]:
+    """Ajoute à une base existante les questionnaires du contenu de départ qui lui manquent.
+
+    Seuls les éléments absents (même clé) sont créés : rien de ce que l'administration a modifié
+    n'est écrasé. Un questionnaire ajouté et marqué « mis en avant » le devient à la place des
+    autres. Renvoie les clés des questionnaires ajoutés.
+    """
+    data = json.loads(path.read_text(encoding="utf-8"))
+    existing = set(await Questionnaire.all().values_list("key", flat=True))
+    new = [q for q in data["questionnaires"] if q["key"] not in existing]
+    if not new:
+        return []
+
+    async def missing(model, items: list[dict]) -> list[dict]:
+        known = set(await model.all().values_list("key", flat=True))
+        return [i for i in items if i["key"] not in known]
+
+    library = {
+        "questions": await missing(Question, data["questions"]),
+        "flags": await missing(Flag, data["flags"]),
+        "suggestions": await missing(Suggestion, data["suggestions"]),
+        "contacts": await missing(Contact, data["contacts"]),
+        "rules": await missing(Rule, data["rules"]),
+    }
+    async with in_transaction():
+        await seed_library(library)
+        if any(q["featured"] for q in new):
+            await Questionnaire.all().update(featured=False)
+        for questionnaire in await seed_questionnaires({"questionnaires": new}):
+            await publish(questionnaire)
+    return [q["key"] for q in new]
+
+
 async def seed_admin() -> None:
     """Crée le premier compte s'il n'en existe aucun.
 
@@ -184,4 +228,6 @@ async def seed_admin() -> None:
 async def seed() -> None:
     if await seed_content():
         logger.info("Contenu de départ chargé et publié.")
+    elif added := await seed_missing():
+        logger.info("Questionnaire(s) ajouté(s) et publié(s) : %s", ", ".join(added))
     await seed_admin()

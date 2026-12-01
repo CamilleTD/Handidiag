@@ -171,6 +171,10 @@ class Rule(TimestampedModel):
     condition = fields.JSONField()
     # Phrase affichée dans « Ce qui a été pris en compte » (null : règle non expliquée)
     explanation = fields.JSONField(null=True)
+    # Source officielle qui fonde la règle ({"fr", "en"}) et date de sa dernière validation
+    source = fields.JSONField(null=True)
+    source_url = fields.CharField(max_length=500, null=True)
+    validated_on = fields.DateField(null=True)
     flags: fields.ManyToManyRelation[Flag] = fields.ManyToManyField(
         "models.Flag", related_name="rules", through="rule_flag"
     )

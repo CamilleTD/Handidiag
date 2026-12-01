@@ -1,0 +1,39 @@
+<div class="search" role="search">
+  <div class="search-row">
+    <label class="sr-only" for="site-search">{{ i18n.t('search.label') }}</label>
+    <input
+      #field
+      id="site-search"
+      type="search"
+      autocomplete="off"
+      [placeholder]="i18n.t('search.placeholder')"
+      aria-describedby="search-status"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+    <button type="button" class="btn btn-quiet btn-small" (click)="closed.emit()">
+      {{ i18n.t('search.close') }}
+    </button>
+  </div>
+  <p id="search-status" class="hint" aria-live="polite">
+    @if (!ready()) {
+      {{ i18n.t('search.hint') }}
+    } @else if (results().length) {
+      {{ i18n.t('search.results', { n: results().length }) }}
+    } @else {
+      {{ i18n.t('search.none') }}
+    }
+  </p>
+  @if (ready() && results().length) {
+    <ul class="search-results">
+      @for (r of results(); track $index) {
+        <li>
+          <a [routerLink]="r.link" [fragment]="r.fragment" (click)="closed.emit()">
+            <span class="kind">{{ i18n.t('search.kind_' + r.kind) }}</span>
+            <strong>{{ r.title }}</strong>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

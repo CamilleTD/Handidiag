@@ -4,6 +4,7 @@ import { AnalyticsService } from '../../core/analytics.service';
 import { ContentService } from '../../core/content.service';
 import { I18nService } from '../../core/i18n.service';
 import { QuizService } from '../../core/quiz.service';
+import { TOOLS } from '../../core/tools.service';
 import { ReadPart } from '../../core/voice.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { MedalComponent } from '../../shared/medal/medal.component';
@@ -25,6 +26,9 @@ export class HomePage {
   protected readonly others = computed(() =>
     this.content.content().questionnaires.filter((q) => q.key !== this.content.featured()?.key),
   );
+
+  /** Outils accessibles sans questionnaire (innovations 2, 3, 4 et 6). */
+  protected readonly tools = TOOLS;
 
   protected readonly features = [
     { css: 'f-does', icon: 'compass', title: 'info.does_title', list: 'info.does' },

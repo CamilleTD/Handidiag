@@ -57,6 +57,8 @@
   --line: #cfdad9; /* séparateurs décoratifs */
   --control: #6a7f90; /* bordures de composants (>= 3:1) */
   --accent: #0a6a66;
+  --brand: #0d9488; /* couleur du logo */
+  --brand-ink: #1d2532;
   --accent-ink: #ffffff;
   --accent-dark: #07514e;
   --accent-soft: #dff1ef;
@@ -86,6 +88,8 @@ html[data-theme='dark'] {
   --line: #2f4757;
   --control: #7f97a8;
   --accent: #62d3ca;
+  --brand: #2bb3a6;
+  --brand-ink: #e9f0f4;
   --accent-ink: #05211f;
   --accent-dark: #8ce3dc;
   --accent-soft: #14393a;
@@ -109,6 +113,8 @@ html[data-theme='dark'] {
     --line: #2f4757;
     --control: #7f97a8;
     --accent: #62d3ca;
+    --brand: #2bb3a6;
+    --brand-ink: #e9f0f4;
     --accent-ink: #05211f;
     --accent-dark: #8ce3dc;
     --accent-soft: #14393a;
@@ -133,6 +139,8 @@ html[data-theme='contrast'] {
   --line: #ffffff;
   --control: #ffffff;
   --accent: #ffd400;
+  --brand: #ffd400;
+  --brand-ink: #ffffff;
   --accent-ink: #000000;
   --accent-dark: #ffd400;
   --accent-soft: #1a1a1a;
@@ -334,31 +342,25 @@ a:hover {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-head);
+  gap: 0.5rem;
+  font-family: 'Lexend', var(--sans);
   font-weight: 700;
-  font-size: 1.4rem;
-  color: var(--accent-dark);
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  color: var(--brand-ink);
   text-decoration: none;
   min-height: 44px;
 }
 .brand-mark {
-  width: 1.7em;
-  height: 1.7em;
+  width: 1.25em;
+  height: 1.45em;
   flex: none;
 }
-.brand-mark .bm-disc {
-  fill: var(--accent);
+.brand-mark .bm-pin {
+  fill: var(--brand);
 }
-.brand-mark .bm-path {
-  fill: none;
-  stroke: var(--accent-ink);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.brand-mark .bm-dot {
-  fill: var(--sun);
+.brand-mark .bm-hole {
+  fill: #fff;
 }
 #nav {
   flex: 1 1 100%;
@@ -368,7 +370,7 @@ a:hover {
 #nav ul {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.25rem;
   margin: 0;
   padding: 0.25rem;
@@ -402,6 +404,149 @@ a:hover {
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
+}
+/* Menus déroulants « Outils » et « Ressources » */
+#nav {
+  position: relative;
+}
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: max(44px, 2.6rem);
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.menu-toggle:hover,
+.menu-toggle[aria-expanded='true'] {
+  background: var(--accent-soft);
+}
+.menu-toggle.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.menu-toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.menu-toggle .ico {
+  width: 1rem;
+  height: 1rem;
+}
+#nav .menu-panel {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  max-height: min(75vh, 40rem);
+  overflow-y: auto;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    var(--shadow),
+    0 12px 32px rgba(18, 38, 58, 0.14);
+}
+#nav .menu-panel ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  margin: 0 0 0.3rem;
+  padding: 0;
+  list-style: none;
+  background: none;
+  border-radius: 0;
+}
+.menu-group {
+  margin: 0.4rem 0.8rem 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+#nav .menu-panel a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  text-align: left;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  hyphens: manual;
+  overflow-wrap: normal;
+}
+#nav .menu-panel a .ico {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  color: var(--accent);
+}
+#nav .menu-panel a[aria-current='page'] .ico {
+  color: inherit;
+}
+#nav .menu-panel strong {
+  display: block;
+}
+#nav .menu-panel small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  margin-top: 0.15rem;
+}
+#nav .menu-panel a[aria-current='page'] small {
+  color: inherit;
+}
+/* Bouton « haut de page » (au-dessus du bouton de l'assistant) */
+.to-top {
+  position: fixed;
+  z-index: 35;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--accent-dark);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.to-top.with-chat {
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 64px);
+}
+.to-top:hover {
+  background: var(--accent-soft);
+}
+.to-top:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--halo);
+}
+.to-top .ico {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+@media print {
+  .to-top {
+    display: none;
+  }
 }
 .btn-gear {
   gap: 0.45rem;
@@ -1573,6 +1718,11 @@ html[data-theme='contrast'] #ruler {
   .header-tools {
     margin-left: 0;
     flex-wrap: nowrap;
+    flex: none;
+  }
+  .header-tools .btn {
+    white-space: nowrap;
+    hyphens: none;
   }
   #nav ul {
     display: flex;
@@ -1582,8 +1732,15 @@ html[data-theme='contrast'] #ruler {
     flex: 0 0 auto;
   }
   #nav a {
-    padding-inline: 1.1rem;
+    padding-inline: 0.8rem;
     width: auto;
+  }
+  .menu-toggle {
+    padding-inline: 0.9rem;
+  }
+  #nav .menu-panel {
+    right: auto;
+    width: min(26rem, 90vw);
   }
   .actions .btn {
     flex: 0 1 auto;
@@ -1856,5 +2013,17 @@ html[data-theme='contrast'] #ruler {
   .info-menu {
     position: sticky;
     top: 1rem;
+  }
+}
+
+/* Grand écran : menus déroulants sur deux colonnes, sans défilement */
+@container page (min-width: 56em) {
+  #nav .menu-panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 0.5rem;
+    width: min(46rem, 92vw);
+    max-height: none;
   }
 }

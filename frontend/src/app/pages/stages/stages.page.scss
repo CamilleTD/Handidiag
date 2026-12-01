@@ -1,0 +1,71 @@
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 1.2rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+.timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.stage-body {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--shadow);
+}
+.current .stage-body {
+  border: 3px solid var(--accent);
+}
+.current .dot {
+  box-shadow: 0 0 0 4px var(--sun);
+}
+.stage-body h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.3rem;
+}
+.stage-body .badge {
+  margin: 0 0 0.5rem;
+}
+.focus {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.stage-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0;
+}
+.stage-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+}

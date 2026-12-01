@@ -213,6 +213,9 @@ async def apply_rule(rule: Rule, body: RuleIn) -> None:
         raise invalid("unknown_items", f"Élément(s) inconnu(s) : {names}", items=names)
     rule.condition = body.condition
     rule.explanation = text(body.explanation)
+    rule.source = text(body.source)
+    rule.source_url = str(body.source_url) if body.source_url else None
+    rule.validated_on = body.validated_on
     async with in_transaction():
         await rule.save()
         await rule.flags.clear()

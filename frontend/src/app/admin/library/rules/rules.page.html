@@ -16,6 +16,32 @@
   />
   <span class="hint">{{ t('common.count', { n: shown().length }) }}</span>
 </div>
+@if (rules().length) {
+  <section class="audit" aria-labelledby="r-audit">
+    <h2 id="r-audit">{{ t('rules.audit_title') }}</h2>
+    @if (audit().ok) {
+      <p>{{ t('rules.audit_ok') }}</p>
+    } @else {
+      <p>
+        {{
+          t('rules.audit_summary', {
+            missing_expl: audit().missing_expl,
+            missing_source: audit().missing_source,
+            stale: audit().stale,
+          })
+        }}
+      </p>
+      <label class="check">
+        <input
+          type="checkbox"
+          [checked]="onlyIssues()"
+          (change)="onlyIssues.set($any($event.target).checked)"
+        />
+        <span>{{ t('rules.filter_issues') }}</span>
+      </label>
+    }
+  </section>
+}
 @if (error()) {
   <p class="status is-error" role="alert">{{ error() }}</p>
 }
@@ -35,6 +61,9 @@
             <span class="tag">{{ where }}</span>
           } @empty {
             <span class="tag is-sun">{{ t('rules.unused') }}</span>
+          }
+          @for (issue of issues(rule); track issue) {
+            <span class="tag is-sun">{{ t('rules.badge_' + issue) }}</span>
           }
           @if (rule.flags.length) {
             <span class="tag is-quiet">{{ t('rules.n_flags', { n: rule.flags.length }) }}</span>

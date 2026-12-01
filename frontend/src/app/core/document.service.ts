@@ -5,7 +5,7 @@ import { I18nService } from './i18n.service';
 import { QuizService } from './quiz.service';
 import { RestitutionService } from './restitution.service';
 
-type Block =
+export type Block =
   | { type: 'title' | 'h2' | 'h3' | 'p' | 'notice' | 'bullet' | 'check' | 'small'; text: string }
   | { type: 'url'; text: string; url: string };
 
@@ -28,6 +28,11 @@ export class DocumentService {
 
   async resultPdf(): Promise<void> {
     await this.pdf(this.resultBlocks(), 'handidiag-orientation.pdf');
+  }
+
+  /** PDF à partir de blocs préparés par une page (ex. fiche de préparation). */
+  async blocksPdf(blocks: Block[], filename: string, stat = 'pdf_download'): Promise<void> {
+    await this.pdf(blocks, filename, stat);
   }
 
   async kitPdf(): Promise<void> {
@@ -136,7 +141,7 @@ export class DocumentService {
   }
 
   /** Mise en page simple : A4, marges de 20 mm, pied de page numéroté. */
-  private async pdf(blocks: Block[], filename: string): Promise<void> {
+  private async pdf(blocks: Block[], filename: string, stat = 'pdf_download'): Promise<void> {
     const { jsPDF } = await import('jspdf');
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
     doc.setLanguage(this.i18n.lang() === 'fr' ? 'fr' : 'en-GB');
@@ -144,6 +149,12 @@ export class DocumentService {
     const width = 210 - margin * 2;
     const bottom = 297 - 22;
     let y = margin;
+    const logo = await this.logo();
+    if (logo) {
+      // Logo HandiDiag en tête de la première page (640 x 190 px)
+      doc.addImage(logo, 'PNG', margin, y, 48, 48 * (190 / 640));
+      y += 48 * (190 / 640) + 6;
+    }
 
     const write = (text: string, size: number, style = 'normal', indent = 0, gap = 2) => {
       doc.setFont('helvetica', style).setFontSize(size);
@@ -199,7 +210,24 @@ export class DocumentService {
       doc.text(this.i18n.t('pdf.footer', { n: page, total: pages }), margin, 297 - 12);
     }
     this.save(doc.output('blob'), filename);
-    this.analytics.send({ t: 'doc', doc: 'pdf_download' });
+    this.analytics.send({ t: 'doc', doc: stat });
+  }
+
+  /** Logo du site (fichier statique du même serveur) ; null s'il n'est pas disponible. */
+  private async logo(): Promise<string | null> {
+    try {
+      const response = await fetch('logo-handidiag.png');
+      if (!response.ok) return null;
+      const blob = await response.blob();
+      return await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    } catch {
+      return null;
+    }
   }
 
   private save(blob: Blob, filename: string): void {

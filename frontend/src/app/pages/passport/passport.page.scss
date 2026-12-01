@@ -1,0 +1,36 @@
+.passport {
+  display: grid;
+  gap: 1.3rem;
+}
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.field .hint {
+  margin-bottom: 0.4rem;
+}
+.field textarea,
+.field select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--control);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  min-height: 48px;
+}
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.field textarea:focus-visible,
+.field select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--halo);
+}
+.field-link {
+  margin: 0.4rem 0 0;
+}

@@ -71,6 +71,10 @@ export interface Rule {
   /** Résultat imposé par la règle (la première déclenchée l'emporte). */
   override: string | null;
   explanation: LocalizedText | null;
+  /** Source officielle qui fonde la règle, lien éventuel et date de validation (AAAA-MM-JJ). */
+  source?: LocalizedText | null;
+  source_url?: string | null;
+  validated_on?: string | null;
   flags: string[];
   suggestions: string[];
   contacts: string[];

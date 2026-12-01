@@ -6,8 +6,16 @@ from tortoise.expressions import F
 
 from app.models import Resource, ResourceSection, StatCounter
 
-# Exports comptés en plus des liens officiels du kit
-EXPORTS = ["print", "pdf_download", "summary_download"]
+# Exports et outils (simulateur, fiche de rendez-vous, idées reçues, étapes) comptés en plus
+EXPORTS = [
+    "print",
+    "pdf_download",
+    "summary_download",
+    "passport_pdf",
+    "simulator",
+    "myths",
+    "stages",
+]
 LANGS = ["fr", "en"]
 
 

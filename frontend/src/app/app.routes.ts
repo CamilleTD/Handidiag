@@ -73,6 +73,26 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/info/info.page').then((m) => m.InfoPage),
   },
   {
+    path: 'simulateur',
+    title: 'pages.simulator',
+    loadComponent: () => import('./pages/simulator/simulator.page').then((m) => m.SimulatorPage),
+  },
+  {
+    path: 'fiche-rendez-vous',
+    title: 'pages.passport',
+    loadComponent: () => import('./pages/passport/passport.page').then((m) => m.PassportPage),
+  },
+  {
+    path: 'etapes',
+    title: 'pages.stages',
+    loadComponent: () => import('./pages/stages/stages.page').then((m) => m.StagesPage),
+  },
+  {
+    path: 'vrai-ou-faux',
+    title: 'pages.myths',
+    loadComponent: () => import('./pages/myths/myths.page').then((m) => m.MythsPage),
+  },
+  {
     path: 'settings',
     title: 'pages.settings',
     loadComponent: () => import('./pages/settings/settings.page').then((m) => m.SettingsPage),

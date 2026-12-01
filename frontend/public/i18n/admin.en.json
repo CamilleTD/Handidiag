@@ -111,7 +111,11 @@
   "demo_text": "For a demonstration: add fictitious counters to this questionnaire, or erase all counters.",
   "demo_add": "Add 120 fictitious sessions",
   "reset": "Erase statistics",
-  "reset_confirm": "Confirm: erase everything"
+  "reset_confirm": "Confirm: erase everything",
+  "doc_passport_pdf": "Meeting sheet downloaded",
+  "doc_simulator": "Accommodation simulator used",
+  "doc_myths": "True or false viewed",
+  "doc_stages": "\"By stage\" page viewed"
  },
  "questionnaires": {
   "title": "Questionnaires",
@@ -243,7 +247,20 @@
   "suggestions": "Suggestions offered",
   "contacts": "Contacts offered",
   "contacts_hint": "In display order.",
-  "messages_hint": "The wording of attention points, suggestions and contacts is edited under \"Messages and contacts\"."
+  "messages_hint": "The wording of attention points, suggestions and contacts is edited under \"Messages and contacts\".",
+  "source": "Official source",
+  "source_hint": "Law, official sheet or school document the rule is based on.",
+  "source_url": "Link to the source (optional)",
+  "validated_on": "Validation date",
+  "validated_hint": "Date the rule was last reviewed and validated. After 12 months it is flagged \"to review\".",
+  "audit_title": "Rule quality",
+  "audit_ok": "All rules shown are explained, sourced and validated within the last 12 months.",
+  "audit_summary": "{missing_expl} without explanation · {missing_source} without source · {stale} to review",
+  "badge_no_expl": "No explanation",
+  "badge_no_source": "No source",
+  "badge_stale": "To review",
+  "badge_never": "Never validated",
+  "filter_issues": "Only show rules that need work"
  },
  "messages": {
   "title": "Messages and contacts",

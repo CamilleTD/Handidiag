@@ -92,7 +92,7 @@ async def test_item_condition_is_validated_against_the_questionnaire(admin):
 async def test_outcomes_and_featured_flag(admin):
     q = await create(admin, featured=True)
     listing = {item["key"]: item["featured"] for item in (await admin.get(BASE)).json()}
-    assert listing == {"pole": False, "rqth": False, "test": True}
+    assert listing == {"parcours": False, "pole": False, "rqth": False, "test": True}
     outcome = {
         "key": "special",
         "title": {"fr": "Spécial"},

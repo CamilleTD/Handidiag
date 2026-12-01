@@ -29,6 +29,10 @@ export interface LibraryRule {
   key: string;
   condition: Condition;
   explanation: LocalizedText | null;
+  source: LocalizedText | null;
+  source_url: string | null;
+  /** Date de validation (AAAA-MM-JJ). */
+  validated_on: string | null;
   flags: string[];
   suggestions: string[];
   contacts: string[];

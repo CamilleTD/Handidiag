@@ -4,17 +4,18 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" routerLink="/" aria-label="HandiDiag">
+        <!-- Logo HandiDiag : un repère (s'orienter) percé d'une serrure (confidentialité) -->
         <svg
           class="brand-mark"
-          viewBox="0 0 32 32"
+          viewBox="34 668 416 476"
           width="32"
-          height="32"
+          height="37"
           aria-hidden="true"
           focusable="false"
         >
-          <circle cx="16" cy="16" r="15" class="bm-disc" />
-          <path d="M8 22c3-1 4-5 8-5s5-4 8-9" class="bm-path" />
-          <circle cx="24" cy="8" r="2.4" class="bm-dot" />
+          <path class="bm-pin" d="M242 1143L97.5 949A177.5 177.5 0 1 1 386.5 949Z" />
+          <circle class="bm-hole" cx="242" cy="825" r="55" />
+          <rect class="bm-hole" x="220" y="850" width="44" height="92" rx="22" />
         </svg>
         <span>HandiDiag</span>
       </a>
@@ -31,29 +32,66 @@
                 {{ i18n.t('ui.nav_home') }}
               </a>
             </li>
-            <li>
-              <a routerLink="/quiz" routerLinkActive ariaCurrentWhenActive="page">{{
-                i18n.t('ui.nav_quiz')
-              }}</a>
-            </li>
-            <li>
-              <a routerLink="/kit" routerLinkActive ariaCurrentWhenActive="page">{{
-                i18n.t('ui.nav_kit')
-              }}</a>
-            </li>
-            <li>
-              <a routerLink="/info" routerLinkActive ariaCurrentWhenActive="page">{{
-                i18n.t('ui.nav_info')
-              }}</a>
-            </li>
-            <li>
-              <a routerLink="/resources" routerLinkActive ariaCurrentWhenActive="page">
-                {{ i18n.t('ui.nav_resources') }}
-              </a>
-            </li>
+            @for (menu of menus(); track menu.key) {
+              <li class="nav-menu">
+                <button
+                  type="button"
+                  class="menu-toggle"
+                  [attr.aria-controls]="'menu-' + menu.key"
+                  [attr.aria-expanded]="openMenu() === menu.key"
+                  [class.is-active]="menuActive(menu)"
+                  (click)="toggleMenu(menu.key)"
+                >
+                  {{ menu.label }}
+                  <app-icon [name]="openMenu() === menu.key ? 'up' : 'chevron'" />
+                </button>
+                <div
+                  class="menu-panel"
+                  [id]="'menu-' + menu.key"
+                  [hidden]="openMenu() !== menu.key"
+                >
+                  @for (group of menu.groups; track group.title) {
+                    <div class="menu-col">
+                      <p class="menu-group">{{ group.title }}</p>
+                      <ul>
+                        @for (item of group.items; track item.link + (item.fragment ?? '')) {
+                          <li>
+                            <a
+                              [routerLink]="item.link"
+                              [fragment]="item.fragment"
+                              routerLinkActive
+                              ariaCurrentWhenActive="page"
+                              [routerLinkActiveOptions]="{ exact: true }"
+                            >
+                              <app-icon [name]="item.icon" />
+                              <span>
+                                <strong>{{ item.label }}</strong>
+                                @if (item.text) {
+                                  <small>{{ item.text }}</small>
+                                }
+                              </span>
+                            </a>
+                          </li>
+                        }
+                      </ul>
+                    </div>
+                  }
+                </div>
+              </li>
+            }
           </ul>
         </nav>
         <div class="header-tools">
+          <button
+            type="button"
+            class="btn btn-quiet btn-gear search-toggle"
+            aria-controls="site-search-panel"
+            [attr.aria-expanded]="searchOpen()"
+            (click)="searchOpen.set(!searchOpen())"
+          >
+            <app-icon name="search" />
+            <span>{{ i18n.t('search.open') }}</span>
+          </button>
           <button
             class="btn btn-quiet btn-small"
             type="button"
@@ -86,6 +124,9 @@
         </div>
       }
     </div>
+    @if (searchOpen() && !inAdmin()) {
+      <app-search-panel id="site-search-panel" (closed)="closeSearch()" />
+    }
   </header>
 
   <main id="main" class="wrap" [class.wrap-wide]="inAdmin()" tabindex="-1">
@@ -102,6 +143,22 @@
       }
     </div>
   </footer>
+
+  @if (showTop()) {
+    <button
+      type="button"
+      class="to-top"
+      [class.with-chat]="!inAdmin()"
+      [attr.aria-label]="i18n.t('top.label')"
+      [title]="i18n.t('top.label')"
+      (click)="toTop()"
+    >
+      <app-icon name="up" />
+    </button>
+  }
+  @if (!inAdmin()) {
+    <app-assistant />
+  }
 
   @if (prefs.value().ruler) {
     <div id="ruler" aria-hidden="true" [style.top.px]="rulerTop()"></div>

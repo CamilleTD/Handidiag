@@ -1,0 +1,65 @@
+<h1>{{ i18n.t('sim.title') }}</h1>
+<p class="lead">{{ i18n.t('sim.lead') }}</p>
+<app-read-button id="simulator" [parts]="readParts" [allowOnline]="false" />
+
+@if (prefilled()) {
+  <p class="notice" role="status">{{ i18n.t('sim.prefilled') }}</p>
+}
+
+<div class="sim-layout">
+  <form class="sim-form" (submit)="$event.preventDefault()">
+    <p class="sim-legend" id="sim-legend">{{ i18n.t('sim.legend') }}</p>
+    @for (group of groups(); track group.key) {
+      <fieldset class="choices sim-group" aria-describedby="sim-legend">
+        <legend>{{ i18n.t('sim.group_' + group.key) }}</legend>
+        @for (s of group.items; track s.key) {
+          <label class="choice">
+            <input
+              type="checkbox"
+              [value]="s.key"
+              [checked]="selected().includes(s.key)"
+              (change)="toggle(s.key, $event)"
+            />
+            <span>{{ s.label }}</span>
+          </label>
+        }
+      </fieldset>
+    }
+    @if (selected().length) {
+      <button type="button" class="linklike" (click)="clear()">{{ i18n.t('sim.clear') }}</button>
+    }
+  </form>
+
+  <section class="sim-results" aria-labelledby="sim-results-title">
+    <h2 id="sim-results-title">{{ i18n.t('sim.results_title') }}</h2>
+    <p class="hint" aria-live="polite">
+      @if (chosen().length) {
+        {{ i18n.t('sim.results_count', { n: chosen().length }) }}
+      } @else {
+        {{ i18n.t('sim.results_empty') }}
+      }
+    </p>
+    @if (chosen().length) {
+      <ul class="sim-cards">
+        @for (s of chosen(); track s.key) {
+          <li [id]="'sim-' + s.key">
+            <h3>{{ s.difficulty }}</h3>
+            <ul class="plain-list">
+              @for (option of s.options; track $index) {
+                <li>{{ option }}</li>
+              }
+            </ul>
+            <p class="sim-who"><app-icon name="user" /> {{ who(s) }}</p>
+          </li>
+        }
+      </ul>
+      <p class="notice">{{ i18n.t('sim.disclaimer') }}</p>
+      <p class="hint">{{ i18n.t('sim.source') }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" routerLink="/fiche-rendez-vous">
+          {{ i18n.t('sim.to_passport') }} <app-icon name="arrow" />
+        </a>
+      </div>
+    }
+  </section>
+</div>

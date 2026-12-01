@@ -4,6 +4,7 @@ import { IconComponent } from '../../../shared/icon/icon.component';
 import { AdminApi, BankQuestion, LibraryRule } from '../../admin-api.service';
 import { adminT, adminText } from '../../admin-i18n';
 import { describe } from '../../conditions';
+import { RuleIssue, auditSummary, ruleIssues } from '../../rule-audit';
 
 /** Bibliothèque de règles : condition et messages, partagés entre questionnaires. */
 @Component({
@@ -20,10 +21,16 @@ export class RulesPage {
   private readonly questions = signal<BankQuestion[]>([]);
   protected readonly filter = signal('');
   protected readonly error = signal('');
+  /** N'afficher que les règles à compléter (sans explication, sans source, à revalider). */
+  protected readonly onlyIssues = signal(false);
+  protected readonly audit = computed(() => auditSummary(this.rules()));
   protected readonly shown = computed(() => {
     const needle = this.filter().trim().toLowerCase();
-    if (!needle) return this.rules();
-    return this.rules().filter((r) =>
+    const rules = this.onlyIssues()
+      ? this.rules().filter((r) => ruleIssues(r).length)
+      : this.rules();
+    if (!needle) return rules;
+    return rules.filter((r) =>
       [r.key, r.explanation?.fr ?? '', JSON.stringify(r.condition), r.used_in.join(' ')].some(
         (value) => value.toLowerCase().includes(needle),
       ),
@@ -41,6 +48,10 @@ export class RulesPage {
       },
       (error: Error) => this.error.set(error.message),
     );
+  }
+
+  protected issues(rule: LibraryRule): RuleIssue[] {
+    return ruleIssues(rule);
   }
 
   protected summary(rule: LibraryRule): string {

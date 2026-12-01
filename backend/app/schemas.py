@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, HttpUrl, StringConstraints
@@ -85,6 +85,10 @@ class RuleIn(BaseModel):
     key: Key
     condition: Condition
     explanation: LocalizedText | None = None
+    # Source officielle et date de validation (moteur explicable)
+    source: LocalizedText | None = None
+    source_url: HttpUrl | None = None
+    validated_on: date | None = None
     flags: list[Key] = []
     suggestions: list[Key] = []
     contacts: list[Key] = []

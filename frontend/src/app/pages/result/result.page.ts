@@ -4,14 +4,23 @@ import { DocumentService } from '../../core/document.service';
 import { I18nService } from '../../core/i18n.service';
 import { QuizService } from '../../core/quiz.service';
 import { RestitutionService } from '../../core/restitution.service';
+import { ToolsService } from '../../core/tools.service';
 import { ReadPart } from '../../core/voice.service';
 import { ContactCardComponent } from '../../shared/contact-card/contact-card.component';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { MedalComponent } from '../../shared/medal/medal.component';
 import { ReadButtonComponent } from '../../shared/read-button/read-button.component';
+import { WhyComponent } from '../../shared/why/why.component';
 
 @Component({
-  imports: [RouterLink, IconComponent, MedalComponent, ReadButtonComponent, ContactCardComponent],
+  imports: [
+    RouterLink,
+    IconComponent,
+    MedalComponent,
+    ReadButtonComponent,
+    ContactCardComponent,
+    WhyComponent,
+  ],
   templateUrl: './result.page.html',
   styleUrl: './result.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,6 +31,7 @@ export class ResultPage {
   protected readonly restitution = inject(RestitutionService);
   protected readonly docs = inject(DocumentService);
   private readonly router = inject(Router);
+  private readonly tools = inject(ToolsService);
 
   protected points(n: number): string {
     return this.i18n.t(n === 1 ? 'result.points' : 'result.points_plural', { n });
@@ -40,6 +50,7 @@ export class ResultPage {
 
   protected restart(): void {
     this.quiz.forgetAll();
+    this.tools.clear();
     void this.router.navigateByUrl('/');
   }
 

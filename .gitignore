@@ -12,3 +12,6 @@ dist/
 .env
 var/
 *.log
+
+# Base de test locale
+*.sqlite3

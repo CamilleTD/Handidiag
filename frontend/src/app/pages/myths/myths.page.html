@@ -1,0 +1,43 @@
+<div class="narrow">
+  <h1>{{ i18n.t('myths.title') }}</h1>
+  <p class="lead">{{ i18n.t('myths.lead') }}</p>
+  <div class="myth-tools">
+    <app-read-button id="myths" [parts]="readParts" />
+    <button type="button" class="btn btn-small" (click)="toggleAll()">
+      {{ i18n.t(allOpen() ? 'myths.hide_all' : 'myths.show_all') }}
+    </button>
+  </div>
+
+  <ul class="myths">
+    @for (myth of myths(); track $index; let i = $index) {
+      <li [id]="'myth-' + i" [class.is-open]="open().has(i)">
+        <h2>
+          <button
+            type="button"
+            class="myth-q"
+            [attr.aria-expanded]="open().has(i)"
+            [attr.aria-controls]="'myth-a-' + i"
+            (click)="toggle(i)"
+          >
+            <span>{{ myth.statement }}</span>
+            <app-icon [name]="open().has(i) ? 'up' : 'down'" />
+          </button>
+        </h2>
+        <div class="myth-a" [id]="'myth-a-' + i" [hidden]="!open().has(i)">
+          <p>
+            <strong class="verdict" [class.is-true]="myth.true">{{ verdict(myth) }}</strong>
+            {{ myth.answer }}
+          </p>
+        </div>
+      </li>
+    }
+  </ul>
+  <p class="hint">{{ i18n.t('myths.source') }}</p>
+
+  <div class="actions">
+    <a class="btn btn-primary" routerLink="/quiz"
+      >{{ i18n.t('info.start') }} <app-icon name="arrow"
+    /></a>
+    <a class="btn" routerLink="/simulateur">{{ i18n.t('tools.simulator') }}</a>
+  </div>
+</div>

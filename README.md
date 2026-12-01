@@ -43,6 +43,42 @@ docker compose up -d --build
 Pour les bases créées après cette date, `docker compose up -d --build` suffit : l'API applique
 les nouvelles migrations à chaque démarrage.
 
+## Innovations (version 2)
+
+| Innovation | Où | Fichiers principaux |
+|---|---|---|
+| 1. Orientation fondée sur les situations, pas sur les pathologies | questionnaire « parcours » (12 questions max., toutes facultatives) | `backend/seed/content.json` (questions `p_*`, règles `R_ACA_*`, `R_PRO_*`, `R_INFO_*`, `R_STAGE_*`) |
+| 2. Simulateur d'aménagements | `/simulateur` | `frontend/src/app/pages/simulator/` |
+| 3. Fiche de préparation au rendez-vous (export PDF facultatif, rien d'envoyé) | `/fiche-rendez-vous` | `frontend/src/app/pages/passport/`, `core/tools.service.ts` |
+| 4. Orientation selon l'étape du parcours étudiant | `/etapes` + question `p_stage` | `frontend/src/app/pages/stages/` |
+| 5. Moteur de règles explicable : « Pourquoi cette suggestion ? », source officielle et date de validation de chaque règle, contrôle qualité dans l'administration | page Résultat, admin › Règles | `shared/why/`, `admin/rule-audit.ts`, migration `2_…_rule_source.py` |
+| 6. Vrai ou faux (idées reçues) | `/vrai-ou-faux` | `frontend/src/app/pages/myths/` |
+
+Les textes des outils sont dans `public/i18n/fr.json` et `en.json` (clés `sim`, `passport`, `stages`,
+`myths`, `why`, `tools`). Le simulateur et la fiche vivent uniquement en mémoire, comme les réponses.
+
+### Navigation, recherche et assistant
+
+- **Menus déroulants** : « Outils » (les questionnaires, dont « Besoin d'aménagements ? » et
+  « Besoin d'une RQTH ? », et les outils pratiques) et « Ressources » (kit, pages « S'informer »,
+  contacts, organismes, loi). Définis dans `frontend/src/app/app.ts` (`menus`).
+- **Recherche** sur tout le site (`shared/search-panel/`, `core/site-index.service.ts`).
+- **Bouton « haut de page »** sur chaque page.
+- **Assistant** (`shared/assistant/`) **sans IA générative** : il reconnaît des mots-clés et renvoie
+  une réponse validée (clé `assistant.intents` de `public/i18n/fr.json` et `en.json`) avec des liens
+  vers le site ; sinon il propose les pages trouvées par la recherche. Une question de détresse renvoie
+  toujours vers le 3114. Rien de ce qui est tapé n'est envoyé ni enregistré. Tests :
+  `core/site-search.spec.ts`.
+
+**Mise à jour d'une base existante.** Au démarrage, `aerich upgrade` ajoute les colonnes `source`,
+`source_url` et `validated_on` aux règles, puis le questionnaire « parcours » et ses éléments sont
+ajoutés et publiés s'ils manquent (`seed_missing`) ; rien de ce que l'administration a modifié n'est
+écrasé. Le questionnaire ajouté devient celui mis en avant.
+
+**Non-régression.** `frontend/src/app/core/parcours.spec.ts` (cas types évalués par le moteur du
+navigateur) et `backend/tests/test_parcours.py` (au plus 12 questions, règles expliquées, sourcées
+et datées, jamais de conclusion négative, ajout à une base existante).
+
 ## Architecture
 
 ```

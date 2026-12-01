@@ -111,7 +111,11 @@
   "demo_text": "Pour une présentation : ajoute des compteurs fictifs à ce questionnaire, ou efface tous les compteurs.",
   "demo_add": "Ajouter 120 parcours fictifs",
   "reset": "Effacer les statistiques",
-  "reset_confirm": "Confirmer : tout effacer"
+  "reset_confirm": "Confirmer : tout effacer",
+  "doc_passport_pdf": "Fiche de rendez-vous téléchargée",
+  "doc_simulator": "Simulateur d'aménagements utilisé",
+  "doc_myths": "Vrai ou faux consulté",
+  "doc_stages": "Page « Selon mon étape » consultée"
  },
  "questionnaires": {
   "title": "Questionnaires",
@@ -243,7 +247,20 @@
   "suggestions": "Pistes proposées",
   "contacts": "Interlocuteurs proposés",
   "contacts_hint": "Dans l'ordre d'affichage.",
-  "messages_hint": "Les textes des points d'attention, des pistes et des interlocuteurs se modifient dans « Messages et interlocuteurs »."
+  "messages_hint": "Les textes des points d'attention, des pistes et des interlocuteurs se modifient dans « Messages et interlocuteurs ».",
+  "source": "Source officielle",
+  "source_hint": "Texte de loi, fiche officielle ou document de l'école qui fonde la règle.",
+  "source_url": "Lien vers la source (facultatif)",
+  "validated_on": "Date de validation",
+  "validated_hint": "Date à laquelle la règle a été relue et validée. Au-delà de 12 mois, elle est signalée « à revalider ».",
+  "audit_title": "Qualité des règles",
+  "audit_ok": "Toutes les règles affichées sont expliquées, sourcées et validées depuis moins de 12 mois.",
+  "audit_summary": "{missing_expl} sans explication · {missing_source} sans source · {stale} à revalider",
+  "badge_no_expl": "Sans explication",
+  "badge_no_source": "Sans source",
+  "badge_stale": "À revalider",
+  "badge_never": "Jamais validée",
+  "filter_issues": "N'afficher que les règles à compléter"
  },
  "messages": {
   "title": "Messages et interlocuteurs",

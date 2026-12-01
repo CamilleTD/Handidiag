@@ -124,7 +124,7 @@ async def test_republish_all_questionnaires_using_a_shared_question(admin):
     assert public_text(public, "duration") != "Depuis combien de temps ?"
 
     result = (await admin.post(f"{BASE}/republish", json={})).json()
-    assert result == {"published": ["rqth"], "unchanged": ["pole"], "locked": []}
+    assert result == {"published": ["rqth"], "unchanged": ["parcours", "pole"], "locked": []}
     public = (await admin.get("/api/questionnaires/rqth")).json()
     assert public["version"] == 2
     assert public_text(public, "duration") == "Depuis combien de temps ?"

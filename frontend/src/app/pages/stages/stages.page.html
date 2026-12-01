@@ -1,0 +1,37 @@
+<div class="narrow">
+  <h1>{{ i18n.t('stages.title') }}</h1>
+  <p class="lead">{{ i18n.t('stages.lead') }}</p>
+  <app-read-button id="stages" [parts]="readParts" />
+
+  <ol class="timeline">
+    @for (stage of stages(); track stage.key; let i = $index) {
+      <li
+        [id]="'stage-' + stage.key"
+        [class.current]="stage.key === current()"
+        [attr.aria-current]="stage.key === current() ? 'step' : null"
+      >
+        <span class="dot" aria-hidden="true">{{ i + 1 }}</span>
+        <div class="stage-body">
+          @if (stage.key === current()) {
+            <p class="badge">{{ i18n.t('stages.current') }}</p>
+          }
+          <h2>{{ stage.title }}</h2>
+          <p class="focus">{{ stage.focus }}</p>
+          <h3 class="sr-only">{{ i18n.t('stages.actions') }}</h3>
+          <ul class="plain-list">
+            @for (action of stage.actions; track $index) {
+              <li>{{ action }}</li>
+            }
+          </ul>
+          <p class="stage-links">
+            @for (link of stage.links; track link) {
+              <a [routerLink]="links[link]"
+                >{{ i18n.t('stages.link_' + link) }} <app-icon name="arrow"
+              /></a>
+            }
+          </p>
+        </div>
+      </li>
+    }
+  </ol>
+</div>
