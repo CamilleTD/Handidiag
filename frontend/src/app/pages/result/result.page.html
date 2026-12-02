@@ -39,113 +39,164 @@
       [allowOnline]="false"
     />
 
-    @if (view.flags.length) {
-      <section aria-labelledby="s-att">
-        <h2 id="s-att">{{ i18n.t('result.attention_title') }}</h2>
-        <ul class="plain-list">
-          @for (flag of view.flags; track flag.key) {
-            <li [id]="'flag-' + flag.key">
-              {{ i18n.text(flag.text) }}
-              <app-why [because]="flag.because" />
-            </li>
-          }
-        </ul>
-      </section>
-    }
-
+    <!-- L'essentiel : au plus 3 pistes et un interlocuteur, le reste sur demande -->
     @if (view.suggestions.length) {
       <section aria-labelledby="s-todo">
-        <h2 id="s-todo">{{ i18n.t('result.todo_title') }}</h2>
-        <p class="notice">{{ i18n.t('result.todo_note') }}</p>
+        <h2 id="s-todo">{{ i18n.t('result_more.now_title') }}</h2>
         <ul class="plain-list todo-list">
-          @for (suggestion of view.suggestions; track suggestion.key) {
+          @for (
+            suggestion of allTodos() ? view.suggestions : view.suggestions.slice(0, 3);
+            track suggestion.key
+          ) {
             <li [id]="'todo-' + suggestion.key">
               {{ i18n.text(suggestion.text) }}
               <app-why [because]="suggestion.because" />
             </li>
           }
         </ul>
-      </section>
-    }
-
-    <section class="panel" aria-labelledby="s-tools">
-      <h2 id="s-tools">{{ i18n.t('why.tools_title') }}</h2>
-      <div class="actions">
-        <a class="btn btn-primary" routerLink="/fiche-rendez-vous"
-          ><app-icon name="doc" /> {{ i18n.t('tools.passport') }}</a
-        >
-        <a class="btn" routerLink="/simulateur">{{ i18n.t('tools.simulator') }}</a>
-        <a class="btn" routerLink="/etapes">{{ i18n.t('tools.stages') }}</a>
-        <a class="btn" routerLink="/vrai-ou-faux">{{ i18n.t('tools.myths') }}</a>
-      </div>
-    </section>
-
-    @if (!quiz.optionalOpen() && quiz.optionalQuestions().length) {
-      <section class="panel refine" aria-labelledby="s-refine">
-        <h2 id="s-refine">{{ i18n.t('result.refine_title') }}</h2>
-        <p>{{ i18n.t('result.refine_text', { n: quiz.optionalQuestions().length }) }}</p>
-        <button type="button" class="btn btn-primary" (click)="refine()">
-          {{ i18n.t('result.refine_btn') }} <app-icon name="arrow" />
-        </button>
+        @if (view.suggestions.length > 3) {
+          <button
+            type="button"
+            class="linklike"
+            [attr.aria-expanded]="allTodos()"
+            (click)="allTodos.set(!allTodos())"
+          >
+            {{
+              allTodos()
+                ? i18n.t('result_more.show_less')
+                : i18n.t('result_more.show_more', { n: view.suggestions.length - 3 })
+            }}
+          </button>
+        }
       </section>
     }
 
     @if (view.contacts.length) {
       <section aria-labelledby="s-who">
-        <h2 id="s-who">{{ i18n.t('result.contacts_title') }}</h2>
-        <p>{{ i18n.t('result.contacts_intro') }}</p>
+        <h2 id="s-who">{{ i18n.t('result_more.main_contact') }}</h2>
         @if (view.confidentialFirst) {
           <p class="hint">{{ i18n.t('result.confidential_tip') }}</p>
         }
         <ul class="cards">
-          @for (contact of view.contacts; track contact.key) {
+          @for (
+            contact of allContacts() ? view.contacts : view.contacts.slice(0, 1);
+            track contact.key
+          ) {
             <li [id]="'contact-' + contact.key" [appContactCard]="contact"></li>
           }
         </ul>
-      </section>
-    }
-
-    @if (view.reasons.length) {
-      <section aria-labelledby="s-why">
-        <h2 id="s-why">{{ i18n.t('result.why_title') }}</h2>
-        <p>{{ i18n.t('result.why_intro') }}</p>
-        <ul class="plain-list">
-          @for (reason of view.reasons; track reason.key) {
-            <li>
-              <span class="why-rule">{{ i18n.t('why.rule', { id: reason.id }) }}</span>
-              {{ i18n.text(reason.explanation) }}
-              @if (reason.points > 0) {
-                <span class="pts">(+{{ points(reason.points) }})</span>
-              }
-            </li>
-          }
-        </ul>
-        @if (!view.result.overridden) {
-          <p class="hint">{{ i18n.t('result.score_line', { score: view.result.score }) }}</p>
+        @if (view.contacts.length > 1) {
+          <button
+            type="button"
+            class="linklike"
+            [attr.aria-expanded]="allContacts()"
+            (click)="allContacts.set(!allContacts())"
+          >
+            {{
+              allContacts()
+                ? i18n.t('result_more.fewer_contacts')
+                : i18n.t('result_more.all_contacts', { n: view.contacts.length })
+            }}
+          </button>
         }
       </section>
     }
 
-    <section aria-labelledby="s-next">
-      <h2 id="s-next">{{ i18n.t('result.next_title') }}</h2>
-      <div class="actions">
-        <a class="btn btn-primary" routerLink="/kit"
-          >{{ i18n.t('result.to_kit') }} <app-icon name="arrow"
-        /></a>
-        <button type="button" class="btn" (click)="docs.print()">
-          <app-icon name="print" /> {{ i18n.t('result.print') }}
-        </button>
-        <button type="button" class="btn" (click)="docs.resultPdf()">
-          <app-icon name="doc" /> {{ i18n.t('result.pdf') }}
-        </button>
-        <button type="button" class="btn btn-quiet" (click)="docs.summary()">
-          <app-icon name="download" /> {{ i18n.t('result.download') }}
-        </button>
-        <button type="button" class="btn btn-quiet" (click)="restart()">
-          <app-icon name="restart" /> {{ i18n.t('result.restart') }}
-        </button>
-      </div>
-      <p class="hint no-print">{{ i18n.t('result.summary_note') }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/fiche-rendez-vous"
+        ><app-icon name="doc" /> {{ i18n.t('result_more.prepare') }}</a
+      >
+      <button type="button" class="btn" (click)="docs.resultPdf()">
+        <app-icon name="download" /> {{ i18n.t('result.pdf') }}
+      </button>
+    </div>
+
+    <!-- Le détail, replié : on n'ouvre que ce qui intéresse -->
+    <section aria-labelledby="s-more" class="more">
+      <h2 id="s-more">{{ i18n.t('result_more.details_title') }}</h2>
+
+      @if (view.flags.length) {
+        <details class="fold">
+          <summary>
+            <h3>{{ i18n.t('result.attention_title') }} ({{ view.flags.length }})</h3>
+          </summary>
+          <ul class="plain-list">
+            @for (flag of view.flags; track flag.key) {
+              <li [id]="'flag-' + flag.key">
+                {{ i18n.text(flag.text) }}
+                <app-why [because]="flag.because" />
+              </li>
+            }
+          </ul>
+        </details>
+      }
+
+      @if (view.reasons.length) {
+        <details class="fold">
+          <summary>
+            <h3>{{ i18n.t('result.why_title') }}</h3>
+          </summary>
+          <p>{{ i18n.t('result.why_intro') }}</p>
+          <ul class="plain-list">
+            @for (reason of view.reasons; track reason.key) {
+              <li>
+                <span class="why-rule">{{ i18n.t('why.rule', { id: reason.id }) }}</span>
+                {{ i18n.text(reason.explanation) }}
+                @if (reason.points > 0) {
+                  <span class="pts">(+{{ points(reason.points) }})</span>
+                }
+              </li>
+            }
+          </ul>
+          @if (!view.result.overridden) {
+            <p class="hint">{{ i18n.t('result.score_line', { score: view.result.score }) }}</p>
+          }
+        </details>
+      }
+
+      <details class="fold">
+        <summary>
+          <h3>{{ i18n.t('why.tools_title') }}</h3>
+        </summary>
+        <ul class="plain-list">
+          <li>
+            <a routerLink="/simulateur">{{ i18n.t('tools.simulator_nav') }}</a>
+          </li>
+          <li>
+            <a routerLink="/etapes">{{ i18n.t('tools.stages_nav') }}</a>
+          </li>
+          <li>
+            <a routerLink="/vrai-ou-faux">{{ i18n.t('tools.myths_nav') }}</a>
+          </li>
+          <li>
+            <a routerLink="/kit">{{ i18n.t('result.to_kit') }}</a>
+          </li>
+        </ul>
+        @if (!quiz.optionalOpen() && quiz.optionalQuestions().length) {
+          <p>{{ i18n.t('result.refine_text', { n: quiz.optionalQuestions().length }) }}</p>
+          <button type="button" class="btn" (click)="refine()">
+            {{ i18n.t('result.refine_btn') }} <app-icon name="arrow" />
+          </button>
+        }
+      </details>
+
+      <details class="fold">
+        <summary>
+          <h3>{{ i18n.t('result_more.other_actions') }}</h3>
+        </summary>
+        <div class="actions">
+          <button type="button" class="btn" (click)="docs.print()">
+            <app-icon name="print" /> {{ i18n.t('result.print') }}
+          </button>
+          <button type="button" class="btn btn-quiet" (click)="docs.summary()">
+            <app-icon name="download" /> {{ i18n.t('result.download') }}
+          </button>
+          <button type="button" class="btn btn-quiet" (click)="restart()">
+            <app-icon name="restart" /> {{ i18n.t('result.restart') }}
+          </button>
+        </div>
+        <p class="hint no-print">{{ i18n.t('result.summary_note') }}</p>
+      </details>
     </section>
   </div>
 }

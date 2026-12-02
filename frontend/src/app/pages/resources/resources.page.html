@@ -11,8 +11,10 @@
     }
   </nav>
 
-  <section aria-labelledby="r-efrei">
-    <h2 id="r-efrei">{{ i18n.t('resources.efrei_title') }}</h2>
+  <details class="fold" open>
+    <summary>
+      <h2 id="r-efrei">{{ i18n.t('resources.efrei_title') }}</h2>
+    </summary>
     <p>{{ i18n.t('resources.efrei_intro') }}</p>
     <h3>{{ i18n.t('resources.contacts_title') }}</h3>
     @for (group of groups(); track group.group) {
@@ -29,35 +31,53 @@
     }
     <p class="hint">{{ i18n.t('pole_result.privacy_note') }}</p>
 
-    <h3>{{ i18n.t('resources.steps_title') }}</h3>
-    <ol class="steps">
-      @for (step of i18n.steps('resources.steps'); track $index) {
-        <li>
-          <h4>{{ step.title }}</h4>
-          <p>{{ step.text }}</p>
-        </li>
-      }
-    </ol>
-    <h3>{{ i18n.t('resources.types_title') }}</h3>
-    <p>{{ i18n.t('resources.types_text') }}</p>
-    <h3>{{ i18n.t('resources.freq_title') }}</h3>
-    <p>{{ i18n.t('resources.freq_intro') }}</p>
-    <ul class="chips">
-      @for (item of i18n.list('resources.freq'); track $index) {
-        <li>{{ item }}</li>
-      }
-    </ul>
-    <h3>{{ i18n.t('resources.school_title') }}</h3>
-    <ul class="plain-list">
-      @for (item of i18n.list('resources.school'); track $index) {
-        <li>{{ item }}</li>
-      }
-    </ul>
+    <details class="fold sub">
+      <summary>
+        <h3>{{ i18n.t('resources.steps_title') }}</h3>
+      </summary>
+      <ol class="steps">
+        @for (step of i18n.steps('resources.steps'); track $index) {
+          <li>
+            <h4>{{ step.title }}</h4>
+            <p>{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+    </details>
+    <details class="fold sub">
+      <summary>
+        <h3>{{ i18n.t('resources.types_title') }}</h3>
+      </summary>
+      <p>{{ i18n.t('resources.types_text') }}</p>
+    </details>
+    <details class="fold sub">
+      <summary>
+        <h3>{{ i18n.t('resources.freq_title') }}</h3>
+      </summary>
+      <p>{{ i18n.t('resources.freq_intro') }}</p>
+      <ul class="chips">
+        @for (item of i18n.list('resources.freq'); track $index) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </details>
+    <details class="fold sub">
+      <summary>
+        <h3>{{ i18n.t('resources.school_title') }}</h3>
+      </summary>
+      <ul class="plain-list">
+        @for (item of i18n.list('resources.school'); track $index) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </details>
     <p class="hint">{{ i18n.t('resources.source_pole') }}</p>
-  </section>
+  </details>
 
-  <section aria-labelledby="r-national">
-    <h2 id="r-national">{{ i18n.t('resources.national_title') }}</h2>
+  <details class="fold">
+    <summary>
+      <h2 id="r-national">{{ i18n.t('resources.national_title') }}</h2>
+    </summary>
     <p>{{ i18n.t('resources.national_intro') }}</p>
     <h3>{{ i18n.t('resources.public_title') }}</h3>
     <ul class="cards kit-links two">
@@ -102,10 +122,12 @@
       </a>
       <app-icon name="link" />
     </p>
-  </section>
+  </details>
 
-  <section aria-labelledby="r-law">
-    <h2 id="r-law">{{ i18n.t('resources.law_title') }}</h2>
+  <details class="fold">
+    <summary>
+      <h2 id="r-law">{{ i18n.t('resources.law_title') }}</h2>
+    </summary>
     <p class="notice">{{ i18n.t('resources.law_intro') }}</p>
     <ul class="cards">
       @for (law of content.resources('law'); track law.key) {
@@ -132,5 +154,5 @@
       </a>
       <app-icon name="link" />
     </p>
-  </section>
+  </details>
 </div>

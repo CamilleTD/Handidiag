@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AnalyticsService } from '../../core/analytics.service';
 import { ContentService } from '../../core/content.service';
 import { I18nService } from '../../core/i18n.service';
+import type { LocalizedText } from '../../core/models';
 import { QuizService } from '../../core/quiz.service';
 import { TOOLS } from '../../core/tools.service';
 import { ReadPart } from '../../core/voice.service';
@@ -30,11 +31,21 @@ export class HomePage {
   /** Outils accessibles sans questionnaire (innovations 2, 3, 4 et 6). */
   protected readonly tools = TOOLS;
 
+  /** Repliés sous « En savoir plus » : rien n'est affiché d'office. */
   protected readonly features = [
     { css: 'f-does', icon: 'compass', title: 'info.does_title', list: 'info.does' },
     { css: 'f-not', icon: 'ban', title: 'info.not_title', list: 'info.not' },
     { css: 'f-priv', icon: 'lock', title: 'info.privacy_title', list: 'info.privacy' },
+    { css: 'f-eco', icon: 'leaf', title: 'info.eco_title', list: 'info.eco' },
   ];
+  /** Icônes des trois repères rassurants (sans compte, sans diagnostic, rien d'enregistré). */
+  protected readonly briefIcons = ['user', 'shield', 'lock'];
+
+  /** Nom clair d'un questionnaire (menu), sinon son titre. */
+  protected label(key: string, title: LocalizedText): string {
+    const value = this.i18n.t(`menu.q_${key}`);
+    return value === `menu.q_${key}` ? this.i18n.text(title) : value;
+  }
 
   protected async start(key = this.content.featured()?.key): Promise<void> {
     if (!key || !(await this.quiz.open(key))) return;
@@ -48,6 +59,11 @@ export class HomePage {
     return [
       { text: t('info.title'), pause: 600 },
       { text: t('info.lead'), pause: 600 },
+      { text: t('home.tools_title'), pause: 400 },
+      ...TOOLS.map((tool) => ({
+        text: `${t(`tools.${tool.key}_nav`)}. ${t(`tools_short.${tool.key}`)}`,
+        pause: 450,
+      })),
       { text: t('info.path_title'), pause: 400 },
       ...this.i18n.steps('info.path').map((s) => ({ text: `${s.title}. ${s.text}`, pause: 450 })),
       { text: t('info.what_title'), pause: 400 },
@@ -57,8 +73,6 @@ export class HomePage {
       { text: t('info.pole_title'), pause: 400 },
       { text: t('info.pole_text'), pause: 600 },
       ...this.features.flatMap((f) => [{ text: t(f.title), pause: 400 }, ...list(f.list)]),
-      { text: t('info.eco_title'), pause: 400 },
-      ...list('info.eco'),
     ];
   };
 }

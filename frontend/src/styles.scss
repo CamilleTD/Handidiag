@@ -2027,3 +2027,112 @@ html[data-theme='contrast'] #ruler {
     max-height: none;
   }
 }
+
+/* Sections repliables (« En savoir plus », détail du résultat) : une idée à la fois */
+.more {
+  margin-top: 2rem;
+}
+.fold {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  margin: 0 0 0.6rem;
+}
+.fold[open] {
+  border-color: var(--accent);
+}
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::after {
+  content: '+';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.fold[open] > summary::after {
+  content: '−';
+}
+.fold > summary:hover {
+  background: var(--accent-soft);
+}
+.fold > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+.fold > summary h2,
+.fold > summary h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-family: var(--font-body);
+}
+.fold > summary h2 {
+  font-size: 1.3rem;
+  font-family: var(--font-head, inherit);
+}
+/* Sous-partie repliée à l'intérieur d'une section */
+.fold.sub {
+  border-width: 1px;
+  margin-inline: 1.1rem;
+}
+.fold.sub > summary {
+  min-height: 48px;
+  padding-block: 0.5rem;
+}
+.fold > :not(summary) {
+  margin-inline: 1.1rem;
+}
+.fold > :last-child {
+  margin-bottom: 1rem;
+}
+/* Trois repères rassurants, sur une ligne */
+.brief {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.brief li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.targeted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  margin-top: 1rem;
+}
+.targeted > span {
+  color: var(--ink-soft);
+}
+
+/* Espace entre une rangée de boutons et la première section repliée */
+.actions + .fold,
+.actions + details.fold {
+  margin-top: 1.5rem;
+}

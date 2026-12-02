@@ -6,7 +6,6 @@
       <button type="button" class="btn btn-primary" (click)="start()">
         {{ i18n.t('info.start') }} <app-icon name="arrow" />
       </button>
-      <a class="btn" routerLink="/kit">{{ i18n.t('info.kit_link') }}</a>
     </div>
     <p class="hint hero-hint">
       @if (content.featured(); as featured) {
@@ -63,109 +62,93 @@
 </section>
 
 <section aria-labelledby="s-tools">
-  <h2 id="s-tools" class="route-title">{{ i18n.t('tools.title') }}</h2>
-  <p class="hint">{{ i18n.t('tools.lead') }}</p>
+  <h2 id="s-tools" class="route-title">{{ i18n.t('home.tools_title') }}</h2>
   <ul class="cards two tools">
     @for (tool of tools; track tool.key) {
       <li>
         <app-medal [name]="tool.icon" />
         <h3>
-          <a [routerLink]="tool.link">{{ i18n.t('tools.' + tool.key) }}</a>
+          <a [routerLink]="tool.link">{{ i18n.t('tools.' + tool.key + '_nav') }}</a>
         </h3>
-        <p>{{ i18n.t('tools.' + tool.key + '_text') }}</p>
+        <p>{{ i18n.t('tools_short.' + tool.key) }}</p>
       </li>
     }
   </ul>
+  @if (others().length) {
+    <p class="targeted">
+      <span>{{ i18n.t('home.targeted') }}</span>
+      @for (q of others(); track q.key) {
+        <button type="button" class="linklike" (click)="start(q.key)">
+          {{ label(q.key, q.title) }}
+        </button>
+      }
+    </p>
+  }
 </section>
 
-@if (others().length) {
-  <section aria-labelledby="s-questionnaires">
-    <h2 id="s-questionnaires" class="route-title">{{ i18n.t('info.other_questionnaires') }}</h2>
-    <ul class="cards two">
-      @for (q of others(); track q.key) {
+<ul class="brief">
+  @for (item of i18n.list('home.brief'); track $index; let i = $index) {
+    <li><app-icon [name]="briefIcons[i]" /> {{ item }}</li>
+  }
+</ul>
+
+<section aria-labelledby="s-more" class="more">
+  <h2 id="s-more" class="route-title">{{ i18n.t('home.more_title') }}</h2>
+  <p class="hint">{{ i18n.t('home.more_hint') }}</p>
+
+  <details class="fold">
+    <summary>
+      <h3>{{ i18n.t('info.what_title') }}</h3>
+    </summary>
+    <p>{{ i18n.t('info.what') }}</p>
+  </details>
+
+  <details class="fold">
+    <summary>
+      <h3>{{ i18n.t('info.pole_title') }}</h3>
+    </summary>
+    <p>{{ i18n.t('info.pole_text') }}</p>
+    <p>
+      <a routerLink="/resources" fragment="r-efrei">{{ i18n.t('info.pole_link') }}</a>
+    </p>
+  </details>
+
+  <details class="fold">
+    <summary>
+      <h3>{{ i18n.t('info.path_title') }}</h3>
+    </summary>
+    <ol class="route">
+      @for (step of i18n.steps('info.path'); track $index) {
         <li>
-          <app-medal name="compass" />
-          <h3>{{ i18n.text(q.title) }}</h3>
-          @if (q.description) {
-            <p>{{ i18n.text(q.description) }}</p>
-          }
-          <p>
-            <button type="button" class="btn" (click)="start(q.key)">
-              {{ i18n.t('info.start_questionnaire') }} <app-icon name="arrow" />
-            </button>
-          </p>
+          <strong>{{ step.title }}</strong><span>{{ step.text }}</span>
         </li>
       }
-    </ul>
-  </section>
-}
+    </ol>
+  </details>
 
-<section aria-labelledby="s-route">
-  <h2 id="s-route" class="route-title">{{ i18n.t('info.path_title') }}</h2>
-  <ol class="route">
-    @for (step of i18n.steps('info.path'); track $index) {
-      <li>
-        <strong>{{ step.title }}</strong><span>{{ step.text }}</span>
-      </li>
-    }
-  </ol>
-</section>
-
-<section class="callout" aria-labelledby="s-what">
-  <app-medal name="book" />
-  <div>
-    <h2 id="s-what">{{ i18n.t('info.what_title') }}</h2>
-    <p>{{ i18n.t('info.what') }}</p>
-  </div>
-</section>
-
-<section class="callout calm" aria-labelledby="s-calm">
-  <app-medal name="chat" />
-  <div>
-    <h2 id="s-calm">{{ i18n.t('info.calm_title') }}</h2>
+  <details class="fold">
+    <summary>
+      <h3>{{ i18n.t('info.calm_title') }}</h3>
+    </summary>
     <ul class="plain-list">
       @for (item of i18n.list('info.calm'); track $index) {
         <li>{{ item }}</li>
       }
     </ul>
-  </div>
-</section>
+  </details>
 
-<section class="callout" aria-labelledby="s-pole">
-  <app-medal name="user" />
-  <div>
-    <h2 id="s-pole">{{ i18n.t('info.pole_title') }}</h2>
-    <p>{{ i18n.t('info.pole_text') }}</p>
-    <p class="callout-link">
-      <a routerLink="/resources">{{ i18n.t('info.pole_link') }}</a>
-    </p>
-  </div>
-</section>
-
-<div class="trio">
   @for (feature of features; track feature.css) {
-    <section class="feature {{ feature.css }}" [attr.aria-labelledby]="'s-' + feature.css">
-      <app-medal [name]="feature.icon" />
-      <h2 [id]="'s-' + feature.css">{{ i18n.t(feature.title) }}</h2>
+    <details class="fold">
+      <summary>
+        <h3>{{ i18n.t(feature.title) }}</h3>
+      </summary>
       <ul class="plain-list">
         @for (item of i18n.list(feature.list); track $index) {
           <li>{{ item }}</li>
         }
       </ul>
-    </section>
+    </details>
   }
-</div>
-
-<section class="callout eco" aria-labelledby="s-eco">
-  <app-medal name="leaf" />
-  <div>
-    <h2 id="s-eco">{{ i18n.t('info.eco_title') }}</h2>
-    <ul class="plain-list">
-      @for (item of i18n.list('info.eco'); track $index) {
-        <li>{{ item }}</li>
-      }
-    </ul>
-  </div>
 </section>
 
 <div class="panel optin">
@@ -177,10 +160,4 @@
     />
     <span>{{ i18n.t('info.stats_label') }}</span>
   </label>
-</div>
-
-<div class="actions">
-  <button type="button" class="btn btn-primary" (click)="start()">
-    {{ i18n.t('info.start') }} <app-icon name="arrow" />
-  </button>
 </div>

@@ -1157,5 +1157,33 @@
     ]
    }
   ]
+ },
+ "home": {
+  "tools_title": "Ou commencez par un outil",
+  "targeted": "Questionnaires plus ciblés :",
+  "brief": [
+   "Sans compte",
+   "Sans diagnostic",
+   "Rien n’est enregistré"
+  ],
+  "more_title": "En savoir plus sur HandiDiag",
+  "more_hint": "Ouvrez seulement ce qui vous intéresse."
+ },
+ "tools_short": {
+  "simulator": "Les aménagements possibles selon vos difficultés.",
+  "passport": "Une fiche pour savoir quoi dire au pôle.",
+  "stages": "Les démarches utiles à chaque année.",
+  "myths": "Les idées reçues, démêlées en un clic."
+ },
+ "result_more": {
+  "now_title": "Ce que vous pouvez faire maintenant",
+  "show_more": "Voir les {n} autres pistes",
+  "show_less": "Voir moins de pistes",
+  "main_contact": "Votre interlocuteur principal",
+  "all_contacts": "Voir tous les interlocuteurs ({n})",
+  "fewer_contacts": "Masquer les autres interlocuteurs",
+  "details_title": "Pour aller plus loin",
+  "other_actions": "Télécharger, imprimer ou recommencer",
+  "prepare": "Préparer mon rendez-vous"
  }
 }

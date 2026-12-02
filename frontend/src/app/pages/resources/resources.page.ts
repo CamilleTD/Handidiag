@@ -36,6 +36,7 @@ export class ResourcesPage {
   protected jump(id: string): void {
     const target = document.getElementById(id);
     if (!target) return;
+    target.closest('details')?.setAttribute('open', '');
     target.tabIndex = -1;
     target.scrollIntoView();
     target.focus();

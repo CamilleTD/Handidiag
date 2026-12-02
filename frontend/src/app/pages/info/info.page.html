@@ -25,16 +25,21 @@
       @for (block of p.blocks; track $index) {
         @switch (block.type) {
           @case ('accordion') {
-            <details class="info-accordion">
-              <summary>{{ i18n.text(block.title) }}</summary>
+            <details class="fold">
+              <summary>
+                <h2>{{ i18n.text(block.title) }}</h2>
+              </summary>
               <p>{{ i18n.text(block.text) }}</p>
             </details>
           }
           @case ('text') {
-            <section>
-              <h2>{{ i18n.text(block.title) }}</h2>
+            <!-- Repliée : on n'ouvre que la partie qui intéresse -->
+            <details class="fold">
+              <summary>
+                <h2>{{ i18n.text(block.title) }}</h2>
+              </summary>
               <p>{{ i18n.text(block.text) }}</p>
-            </section>
+            </details>
           }
           @default {
             <section class="panel">

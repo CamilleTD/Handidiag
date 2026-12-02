@@ -2,9 +2,19 @@
   <h1>{{ i18n.t('kit.title') }}</h1>
   <p class="lead">{{ i18n.t('kit.intro') }}</p>
   <app-read-button id="kit" [parts]="readParts" />
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="docs.kitPdf()">
+      <app-icon name="doc" /> {{ i18n.t('kit.pdf') }}
+    </button>
+    <button type="button" class="btn" (click)="docs.print()">
+      <app-icon name="print" /> {{ i18n.t('kit.print') }}
+    </button>
+  </div>
 
-  <section aria-labelledby="k-links">
-    <h2 id="k-links">{{ i18n.t('kit.links_title') }}</h2>
+  <details class="fold">
+    <summary>
+      <h2 id="k-links">{{ i18n.t('kit.links_title') }}</h2>
+    </summary>
     <ul class="cards kit-links two">
       @for (link of content.resources('official'); track link.key) {
         <li>
@@ -24,10 +34,12 @@
         </li>
       }
     </ul>
-  </section>
+  </details>
 
-  <section aria-labelledby="k-guide">
-    <h2 id="k-guide">{{ i18n.t('kit.guide_title') }}</h2>
+  <details class="fold">
+    <summary>
+      <h2 id="k-guide">{{ i18n.t('kit.guide_title') }}</h2>
+    </summary>
     <ol class="steps">
       @for (step of i18n.steps('kit.guide'); track $index) {
         <li>
@@ -36,13 +48,15 @@
         </li>
       }
     </ol>
-  </section>
+  </details>
 
-  <section aria-labelledby="k-check">
-    <h2 id="k-check">
-      {{ i18n.t('kit.checklist_title') }}
-      <span class="pts">{{ done() }} / {{ items().length }}</span>
-    </h2>
+  <details class="fold">
+    <summary>
+      <h2 id="k-check">
+        {{ i18n.t('kit.checklist_title') }}
+        <span class="pts">{{ done() }} / {{ items().length }}</span>
+      </h2>
+    </summary>
     <p class="hint">{{ i18n.t('kit.checklist_intro') }}</p>
     <ul class="checklist">
       @for (item of items(); track $index) {
@@ -58,23 +72,16 @@
         </li>
       }
     </ul>
-  </section>
+  </details>
 
-  <section aria-labelledby="k-vig">
-    <h2 id="k-vig">{{ i18n.t('kit.vigilance_title') }}</h2>
+  <details class="fold">
+    <summary>
+      <h2 id="k-vig">{{ i18n.t('kit.vigilance_title') }}</h2>
+    </summary>
     <ul class="plain-list">
       @for (item of i18n.list('kit.vigilance'); track $index) {
         <li>{{ item }}</li>
       }
     </ul>
-  </section>
-
-  <div class="actions">
-    <button type="button" class="btn btn-primary" (click)="docs.kitPdf()">
-      <app-icon name="doc" /> {{ i18n.t('kit.pdf') }}
-    </button>
-    <button type="button" class="btn" (click)="docs.print()">
-      <app-icon name="print" /> {{ i18n.t('kit.print') }}
-    </button>
-  </div>
+  </details>
 </div>

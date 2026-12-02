@@ -53,6 +53,7 @@ interface Menu {
     '(document:click)': 'closeMenus($event.target)',
     '(document:keydown.escape)': 'escapeMenus()',
     '(window:scroll)': 'onScroll()',
+    '(window:beforeprint)': 'openFolds()',
   },
 })
 export class App {
@@ -159,6 +160,8 @@ export class App {
           setTimeout(() => {
             const target = this.document.getElementById(fragment);
             if (!target) return;
+            // Section repliée : on l'ouvre
+            target.closest('details')?.setAttribute('open', '');
             target.tabIndex = -1;
             target.scrollIntoView();
             target.focus({ preventScroll: true });
@@ -205,6 +208,11 @@ export class App {
   protected closeSearch(): void {
     this.searchOpen.set(false);
     this.document.querySelector<HTMLElement>('.search-toggle')?.focus();
+  }
+
+  /** À l'impression, les sections repliées sont ouvertes pour que rien ne manque. */
+  protected openFolds(): void {
+    this.document.querySelectorAll('details.fold').forEach((d) => d.setAttribute('open', ''));
   }
 
   protected onScroll(): void {

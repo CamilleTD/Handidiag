@@ -1157,5 +1157,33 @@
     ]
    }
   ]
+ },
+ "home": {
+  "tools_title": "Or start with a tool",
+  "targeted": "More targeted questionnaires:",
+  "brief": [
+   "No account",
+   "No diagnosis",
+   "Nothing is stored"
+  ],
+  "more_title": "Find out more about HandiDiag",
+  "more_hint": "Open only what interests you."
+ },
+ "tools_short": {
+  "simulator": "Possible accommodations for your difficulties.",
+  "passport": "A sheet so you know what to tell the office.",
+  "stages": "The useful steps for each year.",
+  "myths": "Common misconceptions, cleared up in one click."
+ },
+ "result_more": {
+  "now_title": "What you can do now",
+  "show_more": "See the {n} other options",
+  "show_less": "See fewer options",
+  "main_contact": "Your main contact",
+  "all_contacts": "See all contacts ({n})",
+  "fewer_contacts": "Hide the other contacts",
+  "details_title": "To go further",
+  "other_actions": "Download, print or start again",
+  "prepare": "Prepare my meeting"
  }
 }

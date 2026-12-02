@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { DocumentService } from '../../core/document.service';
 import { I18nService } from '../../core/i18n.service';
@@ -32,6 +32,9 @@ export class ResultPage {
   protected readonly docs = inject(DocumentService);
   private readonly router = inject(Router);
   private readonly tools = inject(ToolsService);
+  /** Pistes et interlocuteurs au-delà des premiers : affichés seulement sur demande. */
+  protected readonly allTodos = signal(false);
+  protected readonly allContacts = signal(false);
 
   protected points(n: number): string {
     return this.i18n.t(n === 1 ? 'result.points' : 'result.points_plural', { n });
